@@ -1,5 +1,5 @@
 ﻿# Bagh-Chal 
-
+ 
 Standalone static site for the traditional Nepali Bagh-Chal game.
 
 ## Deploy to Vercel
