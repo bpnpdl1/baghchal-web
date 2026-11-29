@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800px" height="800px" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Goat Face</title>
+  <desc id="desc">Original cartoon goat face icon designed to pair with a colorful tiger icon for a Bagh-Chal game.</desc>
+
+  <!-- horns -->
+  <path d="M35 28C24 24 19 14 22 7c8 3 15 10 18 21z" fill="#d5a25a"/>
+  <path d="M93 28c11-4 16-14 13-21-8 3-15 10-18 21z" fill="#d5a25a"/>
+  <path d="M31 24c-5-4-7-9-7-13 5 3 9 7 12 13z" fill="#a56c2a"/>
+  <path d="M97 24c5-4 7-9 7-13-5 3-9 7-12 13z" fill="#a56c2a"/>
+
+  <!-- ears -->
+  <path d="M35 34C22 24 10 27 9 38c-1 10 10 17 24 13z" fill="#f1d9bd"/>
+  <path d="M93 34c13-10 25-7 26 4 1 10-10 17-24 13z" fill="#f1d9bd"/>
+  <path d="M29 37c-7-5-13-4-15 1 1 5 7 8 15 8z" fill="#e7a9a2"/>
+  <path d="M99 37c7-5 13-4 15 1-1 5-7 8-15 8z" fill="#e7a9a2"/>
+
+  <!-- head -->
+  <path d="M64 17c-19 0-34 15-35 37-1 15 4 30 10 40 5 8 12 13 25 13s20-5 25-13c6-10 11-25 10-40-1-22-16-37-35-37z" fill="#f3eee4"/>
+
+  <!-- side fur shadows -->
+  <path d="M35 58c-3 14 2 32 12 40-2-11 1-17 5-23-7-3-12-9-17-17z" fill="#ded6c9"/>
+  <path d="M93 58c3 14-2 32-12 40 2-11-1-17-5-23 7-3 12-9 17-17z" fill="#ded6c9"/>
+
+  <!-- forehead patch -->
+  <path d="M64 20c-7 1-13 4-17 9 5 0 9 2 12 6 2-4 3-9 5-15z" fill="#d9d2c5"/>
+  <path d="M64 20c7 1 13 4 17 9-5 0-9 2-12 6-2-4-3-9-5-15z" fill="#cfc7ba"/>
+
+  <!-- eyes -->
+  <ellipse cx="46" cy="55" rx="7" ry="8" fill="#2f2f2f"/>
+  <ellipse cx="82" cy="55" rx="7" ry="8" fill="#2f2f2f"/>
+  <circle cx="48" cy="52" r="2" fill="#ffffff"/>
+  <circle cx="84" cy="52" r="2" fill="#ffffff"/>
+
+  <!-- brows -->
+  <path d="M37 45c5-4 11-5 17-2" fill="none" stroke="#6f665a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M91 45c-5-4-11-5-17-2" fill="none" stroke="#6f665a" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- muzzle -->
+  <path d="M64 68c-13 0-22 8-22 19 0 12 9 20 22 20s22-8 22-20c0-11-9-19-22-19z" fill="#ffffff"/>
+
+  <!-- nose -->
+  <path d="M64 72c-7 0-12 4-12 9 0 5 5 9 12 9s12-4 12-9c0-5-5-9-12-9z" fill="#5a4a43"/>
+  <ellipse cx="60" cy="79" rx="1.8" ry="1.3" fill="#e8c2b7"/>
+  <ellipse cx="68" cy="79" rx="1.8" ry="1.3" fill="#e8c2b7"/>
+
+  <!-- mouth -->
+  <path d="M64 90v5" fill="none" stroke="#2f2f2f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 95c-4 4-9 4-13 1" fill="none" stroke="#2f2f2f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 95c4 4 9 4 13 1" fill="none" stroke="#2f2f2f" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- beard -->
+  <path d="M56 104c2 9 5 15 8 17 3-2 6-8 8-17-3 2-5 3-8 3s-5-1-8-3z" fill="#d8d0c4"/>
+  <path d="M61 108c1 5 2 8 3 10 1-2 2-5 3-10" fill="none" stroke="#b8aea0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- cheek details -->
+  <path d="M38 67c4 3 7 4 11 4" fill="none" stroke="#c8bfb3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 67c-4 3-7 4-11 4" fill="none" stroke="#c8bfb3" stroke-width="3" stroke-linecap="round"/>
+</svg>
