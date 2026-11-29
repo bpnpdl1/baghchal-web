@@ -39,7 +39,6 @@
         (function () { try { var theme = localStorage.getItem('theme'); if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (_) {} })();
         tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Outfit', 'sans-serif'] }, colors: { primary: '#3b82f6' } } } };
     </script>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
@@ -50,7 +49,9 @@
     <body class="baghchal-page overflow-x-hidden text-gray-900 transition-colors duration-300 dark:text-gray-100">
     <header class="border-b border-amber-900/30 bg-black/30 backdrop-blur-sm">
         <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <a href="/" data-game-path="/" class="text-lg font-black tracking-tight text-white">Bagh-Chal</a>
+            <a href="/" data-game-path="/" class="text-lg font-black tracking-tight text-white">
+                <img src="/assets/icon.png" alt="Bagh-Chal logo" width="28" height="28" class="h-7 w-7 shrink-0 object-contain">Bagh-Chal
+            </a>
             <div class="flex items-center gap-4 text-sm font-semibold sm:gap-6">
                 <a href="/privacy-policy" data-game-path="/privacy-policy" class="text-gray-200 transition hover:text-amber-300">Privacy Policy</a>
                 <a href="https://www.bpnpdl.com.np/" class="rounded-lg border border-white/20 px-3 py-2 text-white transition hover:border-amber-300 hover:text-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>

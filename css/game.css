@@ -40,13 +40,11 @@ html.dark { color-scheme: dark; }
     letter-spacing: -.035em;
 }
 
-.baghchal-page > header nav > a:first-child::before {
-    width: .65rem;
-    height: .65rem;
-    border-radius: 50%;
-    background: var(--baghchal-gold);
-    box-shadow: 0 0 16px rgb(251 191 36 / 55%);
-    content: '';
+.baghchal-page > header nav > a:first-child img {
+    width: 1.75rem;
+    height: 1.75rem;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .baghchal-page > header nav a,
@@ -289,9 +287,9 @@ html.dark { color-scheme: dark; }
     color: rgb(55 48 40 / 92%);
 }
 .dark .baghchal-policy-content { color: rgb(229 225 219 / 88%); }
-.baghchal-policy-content section + section { margin-top: 2rem; }
+.baghchal-policy-content section + section { margin-top: 3rem; }
 .baghchal-policy-content h2 { margin-bottom: .75rem; color: #25180d; }
 .dark .baghchal-policy-content h2 { color: #f5e9d6; }
-.baghchal-policy-content p { margin-top: .7rem; }
+.baghchal-policy-content p { margin-top: 1rem; }
 .baghchal-policy-content a { color: #b45309; }
 .dark .baghchal-policy-content a { color: #fbbf24; }
