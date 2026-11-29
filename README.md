@@ -1,4 +1,4 @@
-﻿# Bagh-Chal
+﻿# Bagh-Chal 
 
 Standalone static site for the traditional Nepali Bagh-Chal game.
 
