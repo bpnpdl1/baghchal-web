@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script once async data-web-only src="https://www.googletagmanager.com/gtag/js?id=G-JWGB13NZ5D"></script>
+    <script once data-web-only>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-JWGB13NZ5D');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Bagh-Chal | Bipin Paudel</title>
+    <meta name="description" content="Play Bagh-Chal, the traditional Nepali Tiger and Goat strategy board game.">
+    <meta name="theme-color" content="#160f0a">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bagh-Chal">
+    <meta property="og:title" content="Play Bagh-Chal | Bipin Paudel">
+    <meta property="og:description" content="Play Bagh-Chal, the traditional Nepali Tiger and Goat strategy board game.">
+    <meta property="og:image" content="/assets/bagchal.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="Bagh-Chal — traditional Nepali tiger and goat strategy board game">
+    <meta property="og:locale" content="en_US">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Play Bagh-Chal | Bipin Paudel">
+    <meta name="twitter:description" content="Play Bagh-Chal, the traditional Nepali Tiger and Goat strategy board game.">
+    <meta name="twitter:image" content="/assets/bagchal.png">
+    <meta name="twitter:image:alt" content="Bagh-Chal — traditional Nepali tiger and goat strategy board game">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script once src="https://cdn.tailwindcss.com"></script>
+    <script once>
+        (function () { try { var theme = localStorage.getItem('theme'); if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (_) {} })();
+        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Outfit', 'sans-serif'] }, colors: { primary: '#3b82f6' } } } };
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" data-web-only href="/site.webmanifest">
+    <script once>
+        (() => { const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : ''; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = prefix + '/css/game.css'; document.head.append(css); })();
+    </script>
+</head>
+    <body class="baghchal-page overflow-x-hidden text-gray-900 transition-colors duration-300 dark:text-gray-100">
+    <header data-web-only class="border-b border-amber-900/30 bg-black/30 backdrop-blur-sm">
+        <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+            <a href="/" data-game-path="/" class="whitespace-nowrap text-lg font-black tracking-tight text-white">
+                <img src="/assets/icon.png" alt="Bagh-Chal logo" width="28" height="28" class="h-7 w-7 shrink-0 object-contain">Bagh-Chal
+            </a>
+            <button type="button" class="hidden min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/20 text-white transition hover:border-amber-300 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 md:hidden" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-mobile-nav-toggle>
+                <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path data-mobile-nav-icon d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+            <div id="primary-navigation" data-mobile-nav-panel class="flex w-full flex-col items-stretch justify-end gap-1 text-xs font-semibold sm:text-sm md:flex md:w-auto md:flex-row md:items-center md:gap-1">
+                <a href="/" data-game-path="/" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Home</a>
+                <a href="/choose.html" data-game-path="/choose.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Choose</a>
+                <a href="/play.html" data-game-path="/play.html" aria-current="page" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-amber-300">Play</a>
+                <a href="/about.html" data-game-path="/about.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">About</a>
+                <a href="/privacy-policy.html" data-game-path="/privacy-policy.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Privacy Policy</a>
+                <a href="/terms-of-service.html" data-game-path="/terms-of-service.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Terms of Service</a>
+                <a href="https://www.bpnpdl.com.np/" class="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-3 py-2 text-white transition hover:border-amber-300 hover:text-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
+            </div>
+        </nav>
+    </header>
+    <section id="instant-games-loading" hidden role="status" aria-live="polite" class="mx-auto min-h-screen max-w-xl px-6 pt-[30vh] text-center text-white">
+        <h1 class="text-3xl font-black">Loading Bagh-Chal</h1>
+        <p id="instant-games-loading-message" class="mt-3 text-sm text-gray-300">Preparing your game…</p>
+    </section>
+    <main id="main-content" class="mx-auto max-w-6xl px-3 pb-14 pt-5 sm:px-5 sm:pb-20 sm:pt-8">
+        <header class="mx-auto mb-5 max-w-3xl text-center sm:mb-6">
+            <p class="mb-3 text-sm font-bold uppercase tracking-[.2em] text-amber-300">Your next move starts here</p>
+            <h1 class="text-4xl font-black tracking-tight text-white drop-shadow-sm sm:text-5xl">Play Bagh-Chal</h1>
+            <p class="mt-2 text-sm font-medium text-gray-100 sm:text-base">Choose a game mode, then place your first Goat on the board.</p>
+        </header>
+
+        <section aria-label="Bagh-Chal game" class="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-blue-900/5 dark:border-gray-800 dark:bg-[#111]">
+            <div class="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem]">
+                <div class="min-w-0 border-b border-gray-200 p-3 dark:border-gray-800 sm:p-6 lg:border-b-0 lg:border-r lg:p-7">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4 sm:gap-3">
+                        <div><h2 class="text-lg font-bold">Game board</h2><p class="text-sm text-gray-500 dark:text-gray-400">Place pieces or select one to see available moves.</p></div>
+                        <span id="game-state-badge" class="rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300" role="status">Ready to play</span>
+                    </div>
+                    <div id="baghchal-board-shell" class="mx-auto min-w-0 max-w-[34rem] rounded-2xl border border-amber-200 bg-amber-50 p-2 dark:border-amber-900/60 dark:bg-[#17130c] sm:p-5">
+                        <svg id="baghchal-board" class="baghchal-board block h-auto w-full rounded-xl" viewBox="0 0 400 400" role="group" aria-label="Bagh-Chal board with 25 playable points" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+                    <p id="board-selection-status" class="mt-3 min-h-5 text-center text-sm font-medium text-gray-600 dark:text-gray-300" aria-live="polite">Your turn: place a Goat on any empty point.</p>
+                </div>
+
+                <aside aria-label="Game information" class="flex min-w-0 flex-col gap-3 p-3 sm:p-6 lg:gap-5 lg:p-7">
+                    <section aria-labelledby="turn-heading" aria-live="polite" aria-atomic="true" class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4 dark:border-blue-900/50 dark:bg-blue-950/20">
+                        <p id="turn-heading" class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">Turn</p>
+                        <p id="current-turn" class="mt-2 text-lg font-extrabold">Goat's Turn</p>
+                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400"><span id="current-phase">Placement Phase</span> · <span id="current-phase-help">Place goats one at a time.</span></p>
+                    </section>
+
+                    <fieldset class="rounded-2xl border border-gray-200 p-3 dark:border-gray-800 sm:p-4">
+                        <legend class="px-1 text-sm font-bold">Game mode</legend>
+                        <div class="mt-1 space-y-2">
+                            <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-900"><input type="radio" name="game-mode" value="pvp" checked class="h-4 w-4 accent-blue-600"><span>Player vs Player</span></label>
+                            <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-900"><input type="radio" name="game-mode" value="computer" class="h-4 w-4 accent-blue-600"><span>Player vs Computer</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset id="player-side-options" hidden class="rounded-2xl border border-gray-200 p-3 dark:border-gray-800 sm:p-4">
+                        <legend class="px-1 text-sm font-bold">Play as</legend>
+                        <div class="mt-1 space-y-2">
+                            <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-900"><input type="radio" name="player-side" value="goat" checked class="h-4 w-4 accent-blue-600"><span>Goats</span></label>
+                            <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-900"><input type="radio" name="player-side" value="tiger" class="h-4 w-4 accent-blue-600"><span>Tigers</span></label>
+                        </div>
+                    </fieldset>
+
+                    <section aria-label="Game counters" class="grid grid-cols-2 gap-2 sm:gap-3">
+                        <div class="rounded-2xl border border-gray-200 p-3 dark:border-gray-800 sm:p-4"><p class="text-xs font-semibold text-gray-500 dark:text-gray-400 sm:text-sm">Goats placed</p><p class="mt-1 text-2xl font-black sm:mt-2"><span id="goats-placed">0</span> <span class="text-sm font-semibold text-gray-400">/ 20</span></p></div>
+                        <div class="rounded-2xl border border-gray-200 p-3 dark:border-gray-800 sm:p-4"><p class="text-xs font-semibold text-gray-500 dark:text-gray-400 sm:text-sm">Goats captured</p><p class="mt-1 text-2xl font-black sm:mt-2"><span id="goats-captured">0</span> <span class="text-sm font-semibold text-gray-400">/ 5</span></p></div>
+                    </section>
+
+                    <div class="grid grid-cols-2 gap-2" aria-label="Game controls">
+                        <button id="new-game-button" type="button" class="col-span-2 min-h-12 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300">New Game</button>
+                        <button id="undo-button" type="button" disabled aria-label="Undo the last move" class="min-h-11 rounded-xl border border-gray-300 px-3 py-2.5 text-sm font-bold text-gray-700 transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300">Undo</button>
+                        <button id="rules-button" type="button" aria-haspopup="dialog" aria-controls="rules-modal" class="min-h-11 rounded-xl border border-gray-300 px-3 py-2.5 text-sm font-bold text-gray-700 transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-gray-700 dark:text-gray-300">Rules</button>
+                        <button id="sound-button" type="button" aria-pressed="false" aria-label="Enable game sounds" class="col-span-2 min-h-11 rounded-xl border border-gray-300 px-3 py-2.5 text-sm font-bold text-gray-700 transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-gray-700 dark:text-gray-300">Sound: Off</button>
+                    </div>
+                    <p class="text-center text-xs text-gray-500 dark:text-gray-400">Sound effects are optional; no music is played.</p>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <dialog id="rules-modal" aria-labelledby="rules-title" aria-describedby="rules-intro" class="max-h-[90dvh] w-[min(92vw,34rem)] max-w-none overflow-y-auto rounded-3xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-slate-950/60 dark:border-gray-800 dark:bg-[#111] dark:text-gray-100">
+        <div class="p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">How to play</p><h2 id="rules-title" class="mt-2 text-2xl font-black">Bagh-Chal</h2></div><button id="rules-close" type="button" aria-label="Close game rules" class="min-h-11 min-w-11 rounded-xl border border-gray-300 text-xl font-bold text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-900">×</button></div>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                <section aria-labelledby="tiger-rules-title" class="rounded-2xl bg-amber-50 p-4 dark:bg-amber-950/20"><h3 id="tiger-rules-title" class="font-extrabold text-amber-900 dark:text-amber-200">Tigers</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-5 text-gray-700 dark:text-gray-300"><li>Four Tigers begin at the corners.</li><li>Move one step along a connected line.</li><li>Jump over a Goat to capture it.</li><li>Capture five Goats to win.</li></ul></section>
+                <section aria-labelledby="goat-rules-title" class="rounded-2xl bg-emerald-50 p-4 dark:bg-emerald-950/20"><h3 id="goat-rules-title" class="font-extrabold text-emerald-900 dark:text-emerald-200">Goats</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-5 text-gray-700 dark:text-gray-300"><li>Place all 20 Goats one at a time.</li><li>After all are placed, move one connected step.</li><li>Goats cannot jump or capture.</li><li>Trap all four Tigers to win.</li></ul></section>
+            </div>
+            <p id="rules-intro" class="mt-5 text-sm leading-6 text-gray-500 dark:text-gray-400">Players take turns. Moves must follow a line between connected board points.</p>
+        </div>
+    </dialog>
+
+    <dialog id="game-result-modal" aria-labelledby="game-result-title" aria-describedby="game-result-message" class="w-[min(92vw,28rem)] max-w-none rounded-3xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-slate-950/60 dark:border-gray-800 dark:bg-[#111] dark:text-gray-100">
+        <div class="p-6 text-center sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[.2em] text-primary">Game complete</p>
+            <h2 id="game-result-title" class="mt-3 text-3xl font-black">Tigers Win!</h2>
+            <p id="game-result-message" class="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300"></p>
+            <div class="mt-7 flex flex-col-reverse justify-center gap-3 sm:flex-row">
+                <button id="result-close" type="button" class="min-h-11 rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-900">Close</button>
+                <button id="result-new-game" type="button" class="min-h-11 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300">New Game</button>
+            </div>
+        </div>
+    </dialog>
+
+
+    <footer data-web-only class="border-t border-amber-900/30 bg-black/30">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center">
+            <div class="max-w-sm">
+                <a href="/" data-game-path="/" class="inline-flex items-center gap-3 rounded-xl text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300">
+                    <img src="/assets/icon.png" alt="" width="40" height="40" class="h-10 w-10 rounded-xl border border-amber-300/30 bg-white/10 p-1 object-contain">
+                    <span class="text-xl font-black tracking-tight">Bagh-Chal</span>
+                </a>
+                <p class="mt-3 text-sm leading-6 text-gray-300">A traditional Nepali strategy game of tigers and goats.</p>
+                <p class="mt-3 text-xs font-bold uppercase tracking-[.18em] text-amber-300">A game from Nepal</p>
+            </div>
+            <div class="lg:justify-self-end">
+                <h2 class="mb-3 text-xs font-bold uppercase tracking-[.18em] text-amber-300">Quick links</h2>
+                <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-end">
+                    <a href="/" data-game-path="/" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Home</a>
+                    <a href="/choose.html" data-game-path="/choose.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Choose</a>
+                    <a href="/play.html" data-game-path="/play.html" aria-current="page" class="inline-flex min-h-11 items-center rounded-lg bg-amber-300/10 px-3 py-2 text-sm font-semibold text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Play</a>
+                    <a href="/about.html" data-game-path="/about.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">About</a>
+                    <a href="/privacy-policy.html" data-game-path="/privacy-policy.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Privacy Policy</a>
+                    <a href="/terms-of-service.html" data-game-path="/terms-of-service.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Terms of Service</a>
+                    <a href="https://www.bpnpdl.com.np/" class="inline-flex min-h-11 items-center rounded-lg border border-amber-300/25 bg-amber-300/5 px-3 py-2 text-sm font-semibold text-amber-200 transition hover:border-amber-300/50 hover:bg-amber-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+    <script once>
+        (() => { const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : ''; document.querySelectorAll('[data-game-path]').forEach(link => { link.href = prefix + link.dataset.gamePath; }); })();
+    </script>
+    <script once type="module" data-game-entry>
+        const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : '';
+        if (window.FBInstant) {
+            import(prefix + '/js/instant-games.js');
+        } else {
+            import(prefix + '/js/game.js');
+        }
+    </script>
+    <script once defer data-web-only src="./js/mobile-nav.js"></script>
+</body>
+</html>
+
+
+
+
+

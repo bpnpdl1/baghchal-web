@@ -27,28 +27,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+    <script once src="https://cdn.tailwindcss.com"></script>
+    <script once>
         (function () { try { var theme = localStorage.getItem('theme'); if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (_) {} })();
         tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Outfit', 'sans-serif'] }, colors: { primary: '#3b82f6' } } } };
     </script>
-    <script>
+    <script once>
         (() => { const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : ''; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = prefix + '/css/game.css'; document.head.append(css); })();
     </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
 </head>
 <body class="baghchal-page baghchal-policy-page min-h-screen overflow-x-hidden text-gray-900 dark:text-gray-100">
     <header class="border-b border-amber-900/30 bg-black/30 backdrop-blur-sm">
-        <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <a href="/" data-game-path="/" class="text-lg font-black tracking-tight text-white">
+        <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+            <a href="/" data-game-path="/" class="whitespace-nowrap text-lg font-black tracking-tight text-white">
                 <img src="/assets/icon.png" alt="Bagh-Chal logo" width="28" height="28" class="h-7 w-7 shrink-0 object-contain">Bagh-Chal
             </a>
-            <div class="flex flex-wrap items-center gap-4 text-sm font-semibold sm:gap-6">
-                <a href="/privacy-policy" data-game-path="/privacy-policy" class="text-gray-200 transition hover:text-amber-300">Privacy Policy</a>
-                <a href="/terms-of-service" data-game-path="/terms-of-service" aria-current="page" class="text-amber-300">Terms of Service</a>
-                <a href="https://www.bpnpdl.com.np/" class="rounded-lg border border-white/20 px-3 py-2 text-white transition hover:border-amber-300 hover:text-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
+            <button type="button" class="hidden min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/20 text-white transition hover:border-amber-300 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 md:hidden" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-mobile-nav-toggle>
+                <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path data-mobile-nav-icon d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+            <div id="primary-navigation" data-mobile-nav-panel class="flex w-full flex-col items-stretch justify-end gap-1 text-xs font-semibold sm:text-sm md:flex md:w-auto md:flex-row md:items-center md:gap-1">
+                <a href="/" data-game-path="/" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Home</a>
+                <a href="/choose.html" data-game-path="/choose.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Play</a>
+                <a href="/about.html" data-game-path="/about.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">About</a>
+                <a href="/privacy-policy.html" data-game-path="/privacy-policy.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Privacy Policy</a>
+                <a href="/terms-of-service.html" data-game-path="/terms-of-service.html" aria-current="page" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-amber-300">Terms of Service</a>
+                <a href="https://www.bpnpdl.com.np/" class="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-3 py-2 text-white transition hover:border-amber-300 hover:text-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
             </div>
         </nav>
     </header>
@@ -62,14 +71,14 @@
         <article class="baghchal-policy-content mt-8 max-w-none space-y-7 leading-7">
             <section>
                 <h2 class="text-xl font-extrabold">Acceptance of these terms</h2>
-                <p>These Terms of Service (“Terms”) govern your access to and use of Bagh-Chal (“the Service”), including the free website game at <a class="text-primary underline" href="/" data-game-path="/">Bagh-Chal</a> and, where offered, the Android app and any related pages provided by Bipin Paudel (“the developer,” “I,” “me,” or “us”). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, you must not use the Service.</p>
+                <p>These Terms of Service (“Terms”) govern your access to and use of Bagh-Chal (“the Service”), including the free website game at <a class="text-primary underline" href="/play.html" data-game-path="/play.html">Play Bagh-Chal</a> and, where offered, the Android app and any related pages provided by Bipin Paudel (“the developer,” “I,” “me,” or “us”). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, you must not use the Service.</p>
                 <p>If you are using the Service on behalf of an organization, you represent that you have the authority to accept these Terms on its behalf.</p>
             </section>
 
             <section>
                 <h2 class="text-xl font-extrabold">About Bagh-Chal</h2>
                 <p>Bagh-Chal (बाघचाल), or “Tiger Movement,” is a traditional Nepali two-player strategy board game. Four tigers try to capture twenty goats; the goats try to trap all four tigers. This Service provides a free digital version of the game that you can play locally on your own device, either two players on one device or against the computer.</p>
-                <p>The Service is offered at no cost. No account is required, no payment information is collected, and there are no purchases, subscriptions, advertisements, or in-app purchases. Gameplay happens on your device: moves, board state, undo history, and results are not sent to me or stored on my servers. Small preferences (such as theme, game mode, chosen side, and sound setting) may be kept in your browser’s local storage or on-device app storage. See the <a class="text-primary underline" href="/privacy-policy" data-game-path="/privacy-policy">Privacy Policy</a> for details.</p>
+                <p>The Service is offered at no cost. No account is required, no payment information is collected, and there are no purchases, subscriptions, advertisements, or in-app purchases. Gameplay happens on your device: moves, board state, undo history, and results are not sent to me or stored on my servers. Small preferences (such as theme, game mode, chosen side, and sound setting) may be kept in your browser’s local storage or on-device app storage. See the <a class="text-primary underline" href="/privacy-policy.html" data-game-path="/privacy-policy.html">Privacy Policy</a> for details.</p>
             </section>
 
             <section>
@@ -146,7 +155,7 @@
 
             <section>
                 <h2 class="text-xl font-extrabold">Your privacy</h2>
-                <p>How information is handled is described in the <a class="text-primary underline" href="/privacy-policy" data-game-path="/privacy-policy">Privacy Policy</a>, which is incorporated into these Terms by reference. In short: no account, no gameplay data sent to me, local preferences only, and limited analytics/technical logging by third-party providers on the web version. If these Terms and the Privacy Policy conflict regarding the handling of your information, the Privacy Policy controls for that subject matter.</p>
+                <p>How information is handled is described in the <a class="text-primary underline" href="/privacy-policy.html" data-game-path="/privacy-policy.html">Privacy Policy</a>, which is incorporated into these Terms by reference. In short: no account, no gameplay data sent to me, local preferences only, and limited analytics/technical logging by third-party providers on the web version. If these Terms and the Privacy Policy conflict regarding the handling of your information, the Privacy Policy controls for that subject matter.</p>
             </section>
 
             <section>
@@ -182,23 +191,37 @@
 
             <section class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#111]">
                 <h2 class="text-xl font-extrabold">Contact</h2>
-                <p class="mb-0">Questions about these Terms can be sent to Bipin Paudel at <a class="text-primary underline" href="mailto:bipinpaudel6774@gmail.com">bipinpaudel6774@gmail.com</a>. The developer’s portfolio is at <a class="text-primary underline" href="https://www.bpnpdl.com.np/" target="_blank" rel="noopener noreferrer">bpnpdl.com.np</a>. For privacy questions, see the <a class="text-primary underline" href="/privacy-policy" data-game-path="/privacy-policy">Privacy Policy</a>.</p>
+                <p class="mb-0">Questions about these Terms can be sent to Bipin Paudel at <a class="text-primary underline" href="mailto:bipinpaudel6774@gmail.com">bipinpaudel6774@gmail.com</a>. The developer’s portfolio is at <a class="text-primary underline" href="https://www.bpnpdl.com.np/" target="_blank" rel="noopener noreferrer">bpnpdl.com.np</a>. For privacy questions, see the <a class="text-primary underline" href="/privacy-policy.html" data-game-path="/privacy-policy.html">Privacy Policy</a>.</p>
             </section>
         </article>
     </main>
     <footer class="border-t border-amber-900/30 bg-black/30">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm sm:flex-row sm:px-6">
-            <p class="text-gray-400">Bagh-Chal · A traditional Nepali strategy game</p>
-            <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-5 font-medium">
-                <a href="/privacy-policy" data-game-path="/privacy-policy" class="text-gray-300 transition hover:text-amber-300">Privacy Policy</a>
-                <a href="/terms-of-service" data-game-path="/terms-of-service" aria-current="page" class="text-amber-300">Terms of Service</a>
-                <a href="https://www.bpnpdl.com.np/" class="text-gray-300 transition hover:text-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
-            </nav>
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center">
+            <div class="max-w-sm">
+                <a href="/" data-game-path="/" class="inline-flex items-center gap-3 rounded-xl text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300">
+                    <img src="/assets/icon.png" alt="" width="40" height="40" class="h-10 w-10 rounded-xl border border-amber-300/30 bg-white/10 p-1 object-contain">
+                    <span class="text-xl font-black tracking-tight">Bagh-Chal</span>
+                </a>
+                <p class="mt-3 text-sm leading-6 text-gray-300">A traditional Nepali strategy game of tigers and goats.</p>
+                <p class="mt-3 text-xs font-bold uppercase tracking-[.18em] text-amber-300">A game from Nepal</p>
+            </div>
+            <div class="lg:justify-self-end">
+                <h2 class="mb-3 text-xs font-bold uppercase tracking-[.18em] text-amber-300">Quick links</h2>
+                <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-end">
+                    <a href="/" data-game-path="/" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Home</a>
+                    <a href="/choose.html" data-game-path="/choose.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Play</a>
+                    <a href="/about.html" data-game-path="/about.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">About</a>
+                    <a href="/privacy-policy.html" data-game-path="/privacy-policy.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Privacy Policy</a>
+                    <a href="/terms-of-service.html" data-game-path="/terms-of-service.html" aria-current="page" class="inline-flex min-h-11 items-center rounded-lg bg-amber-300/10 px-3 py-2 text-sm font-semibold text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Terms of Service</a>
+                    <a href="https://www.bpnpdl.com.np/" class="inline-flex min-h-11 items-center rounded-lg border border-amber-300/25 bg-amber-300/5 px-3 py-2 text-sm font-semibold text-amber-200 transition hover:border-amber-300/50 hover:bg-amber-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
+                </nav>
+            </div>
         </div>
     </footer>
-    <script>
+    <script once>
         (() => { const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : ''; document.querySelectorAll('[data-game-path]').forEach(link => { link.href = prefix + link.dataset.gamePath; }); })();
     </script>
+    <script once defer src="./js/mobile-nav.js"></script>
 
 </body>
 </html>

@@ -14,7 +14,7 @@ html.dark { color-scheme: dark; }
     background-image:
         radial-gradient(ellipse at 50% 5%, rgb(120 53 15 / 30%), transparent 42rem),
         linear-gradient(180deg, rgb(10 10 10 / 62%), rgb(10 10 10 / 78%)),
-        url('/assets/bagchal.png');
+        url('../assets/bagchal.png');
     background-position: center top;
     background-size: cover;
     background-attachment: fixed;
