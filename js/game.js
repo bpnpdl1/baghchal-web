@@ -1,6 +1,7 @@
 import { chooseGoatMove, chooseTigerMove, getAllGoatActions } from './ai.js';
 import { mountBoard, renderBoard } from './board.js?v=2';
 import { canHumanInteract, hasGameProgress, isComputerTurn, modeChangeRequiresConfirmation } from './mode.js';
+import { isSoundEnabled, playSound, setSoundEnabled } from './sound.js';
 import { readPreference, writePreference } from './storage.js';
 import {
   checkWinner,
@@ -37,10 +38,9 @@ let gameMode = storedMode === 'computer' || storedMode === 'pvp'
   : modeInputs.find(input => input.checked)?.value || 'pvp';
 const storedSide = readPreference('baghchal:playerSide');
 let playerSide = storedSide === 'tiger' || storedSide === 'goat' ? storedSide : 'goat';
-let soundEnabled = readPreference('baghchal:soundEnabled') === 'true';
+let soundEnabled = isSoundEnabled();
 let aiTimer = null;
 let isThinking = false;
-let audioContext = null;
 const history = [];
 const HISTORY_LIMIT = 100;
 const MAX_UNDO_USES = 3;
@@ -66,37 +66,6 @@ function updateSoundButton() {
   soundButton.textContent = `Sound: ${soundEnabled ? 'On' : 'Off'}`;
   soundButton.setAttribute('aria-pressed', String(soundEnabled));
   soundButton.setAttribute('aria-label', `${soundEnabled ? 'Mute' : 'Enable'} game sounds`);
-}
-
-function playSound(kind) {
-  if (!soundEnabled) return;
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    audioContext ||= new AudioContextClass();
-    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
-    const tones = {
-      placement: [440],
-      move: [520],
-      capture: [260, 190],
-      victory: [523, 659, 784]
-    }[kind] || [440];
-    const start = audioContext.currentTime;
-    tones.forEach((frequency, index) => {
-      const at = start + index * .11;
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = kind === 'capture' ? 'triangle' : 'sine';
-      oscillator.frequency.setValueAtTime(frequency, at);
-      gain.gain.setValueAtTime(.0001, at);
-      gain.gain.exponentialRampToValueAtTime(.045, at + .015);
-      gain.gain.exponentialRampToValueAtTime(.0001, at + .16);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start(at);
-      oscillator.stop(at + .17);
-    });
-  } catch { /* Audio is an optional enhancement. */ }
 }
 
 function renderGame() {
@@ -162,7 +131,7 @@ function handleNodeActivate(node) {
     if (state.phase === 'placement' && isNodeEmpty(state, node) && state.goatsAvailable > 0) {
       saveHistorySnapshot();
       if (!placeGoat(state, node)) { history.pop(); return; }
-      playSound('placement');
+      playSound('placement', 'goat');
       statusElement.textContent = state.winner
         ? 'All four Tigers are trapped. Goats win!'
         : state.phase === 'movement'
@@ -176,6 +145,7 @@ function handleNodeActivate(node) {
       return;
     }
     if (selectGoat(state, node)) {
+      playSound('select', 'goat');
       const moves = getGoatMoves(state, node);
       statusElement.textContent = moves.length
         ? `Goat at point ${node} selected. Choose a highlighted adjacent point.`
@@ -186,7 +156,7 @@ function handleNodeActivate(node) {
     if (state.selectedNode !== null && isNodeEmpty(state, node) && getGoatMoves(state, state.selectedNode).includes(node)) {
       saveHistorySnapshot();
       if (!moveGoat(state, state.selectedNode, node)) { history.pop(); return; }
-      playSound('move');
+      playSound('move', 'goat');
       statusElement.textContent = state.winner
         ? 'All four Tigers are trapped. Goats win!'
         : `Goat moved to point ${node}. Tiger's Turn.`;
@@ -196,6 +166,7 @@ function handleNodeActivate(node) {
   }
 
   if (selectTiger(state, node)) {
+    playSound('select', 'tiger');
     const moves = getLegalTigerMoves(state, node);
     statusElement.textContent = moves.length
       ? `Tiger at point ${node} selected. Choose a highlighted move or capture.`
@@ -210,7 +181,7 @@ function handleNodeActivate(node) {
     saveHistorySnapshot();
     const result = moveTiger(state, state.selectedNode, node);
     if (!result) { history.pop(); return; }
-    playSound(result.captured ? 'capture' : 'move');
+    playSound(result.captured ? 'capture' : 'move', 'tiger');
     statusElement.textContent = state.winner === 'goat'
       ? 'All four Tigers are trapped. Goats win!'
       : result.captured
@@ -253,7 +224,7 @@ function playComputerTurn() {
       reportComputerFailure('The computer could not complete that Goat action.');
       return;
     }
-    playSound(action.type === 'place' ? 'placement' : 'move');
+    playSound(action.type === 'place' ? 'placement' : 'move', 'goat');
     statusElement.textContent = action.type === 'place'
       ? `Computer placed a Goat at point ${action.to}. Your turn as Tiger.`
       : `Computer moved a Goat to point ${action.to}. Your turn as Tiger.`;
@@ -282,7 +253,7 @@ function playComputerTurn() {
     reportComputerFailure(state.winner ? 'Game over.' : 'The computer could not complete that move. Start a new game to try again.');
     return;
   }
-  playSound(result.captured ? 'capture' : 'move');
+  playSound(result.captured ? 'capture' : 'move', 'tiger');
   statusElement.textContent = state.winner === 'goat'
     ? 'All four Tigers are trapped. Goats win!'
     : result.captured
@@ -361,8 +332,9 @@ document.getElementById('rules-close').addEventListener('click', () => rulesDial
 rulesDialog.addEventListener('close', () => rulesButton.focus());
 soundButton.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
-  writePreference('baghchal:soundEnabled', String(soundEnabled));
+  setSoundEnabled(soundEnabled);
   updateSoundButton();
+  if (soundEnabled) playSound('select', 'goat');
 });
 document.getElementById('result-new-game').addEventListener('click', () => resetGame());
 document.getElementById('result-close').addEventListener('click', () => resultDialog.close());

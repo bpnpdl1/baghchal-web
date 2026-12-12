@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script once async data-web-only src="https://www.googletagmanager.com/gtag/js?id=G-JWGB13NZ5D"></script>
+    <script once data-web-only>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-JWGB13NZ5D');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Guide | Play Bagh-Chal</title>
+    <meta name="description" content="Learn how to play Bagh-Chal step-by-step with Coach Tiger and Coach Goat. Master board setup, goat placement, movement lines, tiger jumps, and winning strategies.">
+    <meta name="theme-color" content="#160f0a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bagh-Chal">
+    <meta property="og:title" content="Interactive Guide | Play Bagh-Chal">
+    <meta property="og:description" content="Learn how to play Bagh-Chal step-by-step with Coach Tiger and Coach Goat.">
+    <meta property="og:image" content="/assets/bagchal.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="Bagh-Chal — traditional Nepali tiger and goat strategy board game">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interactive Guide | Play Bagh-Chal">
+    <meta name="twitter:description" content="Learn how to play Bagh-Chal step-by-step with Coach Tiger and Coach Goat.">
+    <meta name="twitter:image" content="/assets/bagchal.png">
+    <meta name="twitter:image:alt" content="Bagh-Chal — traditional Nepali tiger and goat strategy board game">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script once src="https://cdn.tailwindcss.com"></script>
+    <script once>
+        (function () { try { var theme = localStorage.getItem('theme'); if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (_) {} })();
+        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Outfit', 'sans-serif'] }, colors: { primary: '#3b82f6' } } } };
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" data-web-only href="/site.webmanifest">
+    <script once>
+        (() => { const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : ''; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = prefix + '/css/game.css'; document.head.append(css); })();
+    </script>
+</head>
+<body class="baghchal-page guide-app text-gray-900 transition-colors duration-300 dark:text-gray-100">
+    <header class="shrink-0 border-b border-amber-900/30 bg-black/30 backdrop-blur-sm">
+        <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+            <a href="/" data-game-path="/" class="whitespace-nowrap text-lg font-black tracking-tight text-white">
+                <img src="/assets/icon.png" alt="Bagh-Chal logo" width="28" height="28" class="h-7 w-7 shrink-0 object-contain">Bagh-Chal
+            </a>
+            <button type="button" class="hidden min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/20 text-white transition hover:border-amber-300 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 md:hidden" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false" data-mobile-nav-toggle>
+                <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path data-mobile-nav-icon d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+            <div id="primary-navigation" data-mobile-nav-panel class="flex w-full flex-col items-stretch justify-end gap-1 text-xs font-semibold sm:text-sm md:flex md:w-auto md:flex-row md:items-center md:gap-1">
+                <a href="/" data-game-path="/" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Home</a>
+                <a href="/choose.html" data-game-path="/choose.html" class="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 font-bold text-white transition hover:bg-blue-700">Play</a>
+                <a href="/guide.html" data-game-path="/guide.html" aria-current="page" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-amber-300">Guide</a>
+                <a href="/download.html" data-game-path="/download.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">Download</a>
+                <a href="/about.html" data-game-path="/about.html" class="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-gray-200 transition hover:text-amber-300">About</a>
+                <a href="https://www.bpnpdl.com.np/" class="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-3 py-2 text-white transition hover:border-amber-300 hover:text-amber-300" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-2 px-2 py-2 sm:gap-3 sm:px-4 sm:py-3 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-3">
+        <section aria-label="Bagh-Chal interactive guide" class="flex min-h-0 flex-1 flex-col overflow-clip rounded-2xl border border-gray-200 bg-white shadow-xl shadow-blue-900/5 dark:border-gray-800 dark:bg-[#111] sm:rounded-3xl lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <!-- Top Progress & Chapter Bar -->
+            <div class="shrink-0 border-b border-gray-200 bg-amber-50/60 px-3 py-2 dark:border-gray-800 dark:bg-amber-950/15 sm:px-5 sm:py-2.5 lg:flex lg:items-center lg:gap-3 lg:py-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 lg:contents">
+                    <div class="flex items-center gap-2 lg:order-1">
+                        <span id="guide-step-pill" class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:bg-amber-400/15 dark:text-amber-300 sm:px-3 sm:py-1 sm:text-xs">Step 1 of 8</span>
+                        <span id="guide-phase-tag" class="rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 sm:px-3 sm:py-1 sm:text-xs">Board Setup</span>
+                        <a id="guide-coach-filter" href="/guide.html" data-game-path="/guide.html" class="hidden items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-800 transition hover:bg-amber-500/25 dark:bg-amber-400/15 dark:text-amber-300 sm:px-3 sm:py-1 sm:text-xs"></a>
+                    </div>
+                    <button id="guide-sound-button" type="button" aria-pressed="false" class="rounded-lg border border-gray-300 px-2.5 py-1 text-[11px] font-bold text-gray-700 transition hover:border-amber-400 dark:border-gray-700 dark:text-gray-300 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs lg:order-3">Sound: Off</button>
+                </div>
+                <!-- Progress Dots -->
+                <div id="guide-progress-dots" class="mt-2 grid max-w-md grid-cols-8 gap-1.5 lg:order-2 lg:mt-0 lg:max-w-xs lg:flex-1" role="tablist" aria-label="Tutorial lessons"></div>
+            </div>
+
+            <!-- Interactive Board Stage -->
+            <div class="flex min-h-0 flex-1 flex-col p-2 sm:p-4 lg:p-2">
+                <div class="guide-board-area relative mx-auto flex min-h-0 w-full flex-1 items-center justify-center">
+                    <div id="baghchal-board-shell" class="guide-board-fit rounded-2xl border border-amber-200 bg-amber-50 p-1.5 dark:border-amber-900/60 dark:bg-[#17130c] sm:p-3">
+                        <svg id="guide-board" class="baghchal-board block h-full w-full rounded-xl" viewBox="0 0 400 400" role="group" aria-label="Bagh-Chal interactive guide board" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+                </div>
+
+                <div class="mt-1.5 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-200/80 bg-gray-50/80 px-2.5 py-1 dark:border-gray-800 dark:bg-white/[0.03]">
+                    <p id="guide-action-prompt" class="min-w-0 flex-1 text-xs font-semibold text-gray-700 dark:text-gray-200 sm:text-sm" aria-live="polite">Click "Next Step" to begin learning how pieces enter the board.</p>
+                    <span id="guide-task-badge" class="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 sm:text-xs">Observe &amp; Learn</span>
+                    <button id="guide-reset-step" type="button" hidden class="shrink-0 rounded-lg border border-gray-300 px-2.5 py-1 text-xs font-bold text-gray-700 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:text-gray-300">Try Step Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Companion: one character at a time, matching whose turn it is -->
+        <div id="guide-companion" class="pointer-events-none flex shrink-0 items-end gap-1 lg:col-start-2 lg:row-start-1 lg:flex-col-reverse lg:items-stretch lg:justify-end">
+            <figure id="guide-character-primary-wrap" class="guide-character-figure m-0 flex shrink-0 flex-col items-center">
+                <img id="guide-character-primary" src="/assets/guide/goat-right.png" alt="Coach Goat pointing toward the Bagh-Chal board" width="180" height="240" class="guide-character-img h-[min(13rem,30dvh)] w-auto object-contain drop-shadow-[0_8px_12px_rgb(0_0_0_/_45%)] sm:h-52 lg:h-60">
+                <figcaption id="guide-character-primary-name" class="mt-0.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200 shadow-sm">Coach Goat</figcaption>
+            </figure>
+            <div class="guide-speech-bubble pointer-events-auto relative min-w-0 flex-1 rounded-2xl border-[3px] border-[#3b2412] bg-[#fdf3d8] p-2.5 text-[#3b2412] shadow-[0_10px_30px_rgb(0_0_0_/_35%)] sm:p-3.5 lg:flex-none">
+                <div class="max-h-36 overflow-y-auto pr-1 sm:max-h-44 lg:max-h-none lg:overflow-visible">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="guide-speaker-label" class="text-[10px] font-black uppercase tracking-widest text-[#9a3412] sm:text-xs">Coach Goat says</span>
+                        <span id="guide-rule-category" class="text-[10px] font-semibold text-[#7c5a3a] sm:text-xs">Overview</span>
+                    </div>
+                    <h3 id="guide-lesson-title" class="mt-0.5 text-sm font-extrabold sm:text-base">Welcome to Bagh-Chal!</h3>
+                    <p id="guide-lesson-body" class="mt-1 text-[11px] leading-4 sm:text-sm sm:leading-5">Namaste! Bagh-Chal means "Tiger Movement." Four Tigers start in the corners while twenty Goats enter the board one by one to surround and trap them.</p>
+                    <ul id="guide-lesson-bullets" class="mt-1.5 list-disc space-y-0.5 pl-4 text-[10px] font-medium leading-4 sm:pl-5 sm:text-xs sm:leading-5"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="grid shrink-0 grid-cols-2 gap-2 lg:col-start-2 lg:row-start-2">
+            <button id="guide-prev-btn" type="button" disabled class="min-h-11 rounded-xl border border-gray-300 px-4 py-2 text-sm font-bold text-gray-700 transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300">← Previous</button>
+            <button id="guide-next-btn" type="button" class="min-h-11 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-700">Next Step →</button>
+        </div>
+    </main>
+
+    <!-- Bouncing pointer that highlights the board point to tap -->
+    <div id="guide-pointer" class="pointer-events-none fixed z-50 hidden -translate-x-1/2 -translate-y-full" aria-hidden="true">
+        <svg class="guide-pointer-arrow h-10 w-10 drop-shadow-[0_4px_6px_rgb(0_0_0_/_35%)] sm:h-14 sm:w-14" viewBox="0 0 64 64" fill="none">
+            <path d="M32 60 L6 30 H20 V6 H44 V30 H58 Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <script once>
+        (() => { const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : ''; document.querySelectorAll('[data-game-path]').forEach(link => { link.href = prefix + link.dataset.gamePath; }); })();
+    </script>
+    <script once type="module" src="./js/guide.js?v=2"></script>
+    <script once defer src="./js/mobile-nav.js"></script>
+</body>
+</html>
