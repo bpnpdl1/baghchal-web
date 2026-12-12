@@ -360,7 +360,7 @@ const lessons = filteredLessons.length ? filteredLessons : LESSONS;
 
 const coachFilterLink = document.getElementById('guide-coach-filter');
 if (coachFilterLink && filteredLessons !== LESSONS) {
-  coachFilterLink.textContent = `${coachFilter === 'goat' ? 'Coach Goat' : 'Coach Tiger'} lessons · Show all`;
+  coachFilterLink.textContent = `${coachFilter === 'goat' ? 'Coach Bakra' : 'Coach Bagh'} lessons · Show all`;
   coachFilterLink.classList.remove('hidden');
   coachFilterLink.classList.add('inline-flex');
 }
@@ -393,9 +393,9 @@ function updateCharacterDisplay(lesson) {
   // Row layout: each coach faces the bubble. Desktop column: both face the board.
   const pose = desktopQuery.matches ? 'left' : isTiger ? 'left' : 'right';
   primaryImg.src = GUIDE_SPRITES[speaker][pose];
-  primaryImg.alt = `${isTiger ? 'Coach Tiger' : 'Coach Goat'} explaining ${lesson.title}`;
-  primaryName.textContent = isTiger ? 'Coach Tiger' : 'Coach Goat';
-  speakerLabel.textContent = `${isTiger ? 'Coach Tiger' : 'Coach Goat'} says`;
+  primaryImg.alt = `${isTiger ? 'Coach Bagh' : 'Coach Bakra'} explaining ${lesson.title}`;
+  primaryName.textContent = isTiger ? 'Coach Bagh' : 'Coach Bakra';
+  speakerLabel.textContent = `${isTiger ? 'Coach Bagh' : 'Coach Bakra'} says`;
   companion.classList.toggle('flex-row-reverse', isTiger);
   speechBubble?.classList.toggle('is-right', isTiger);
 }
