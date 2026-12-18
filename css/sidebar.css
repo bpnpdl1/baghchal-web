@@ -1,0 +1,245 @@
+/* Site navigation: a fixed left sidebar on tablets and desktops (icons only
+   between 768px and 1199px, or when collapsed), and a top bar with a slide-out
+   drawer on phones. Loaded by every page, including play.html. */
+
+:root { --side-w: 0px; --side-open: 232px; --side-mini: 76px; }
+
+@media (min-width: 768px) { :root { --side-w: var(--side-mini); } }
+@media (min-width: 1200px) {
+    :root { --side-w: var(--side-open); }
+    html.sidebar-collapsed { --side-w: var(--side-mini); }
+}
+
+body { padding-left: var(--side-w); box-sizing: border-box; }
+.prayer-flags { left: var(--side-w); }
+
+/* The sidebar ---------------------------------------------------------------- */
+.site-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: var(--side-w);
+    padding: 14px 10px max(12px, env(safe-area-inset-bottom));
+    overflow: hidden auto;
+    border-right: 1px solid rgb(212 166 74 / 28%);
+    background:
+        repeating-linear-gradient(92deg, rgb(255 220 170 / 2.5%) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, #24120a, #170a05 55%, #120703);
+    box-shadow: 6px 0 24px rgb(0 0 0 / 35%);
+    font-family: var(--font-ui);
+    scrollbar-width: none;
+}
+
+.site-sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    margin: 0 0 10px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    color: #fff !important;
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sidebar-brand img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 24%; box-shadow: 0 0 0 1px rgb(243 214 138 / 60%); }
+.sidebar-brand .side-label { color: var(--marigold-light); text-shadow: 0 2px 0 rgb(0 0 0 / 60%); }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+
+.side-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--cream) !important;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.side-link:hover { background: rgb(255 240 210 / 8%); color: #fff !important; }
+.side-link:focus-visible,
+.side-button:focus-visible,
+.sidebar-brand:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+
+.side-link[aria-current="page"] { background: rgb(245 158 11 / 14%); color: var(--marigold-light) !important; }
+.side-link[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--marigold);
+}
+
+.side-icon { flex: 0 0 auto; width: 24px; height: 24px; }
+.side-link .side-icon { color: var(--brass-light); }
+.side-link[aria-current="page"] .side-icon { color: var(--marigold); }
+
+.sidebar-actions { display: grid; gap: 8px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgb(212 166 74 / 20%); }
+
+.side-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--brass-light);
+    border-radius: 12px;
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 3px 0 rgb(0 0 0 / 55%);
+    transition: filter .15s ease, transform .1s ease;
+}
+
+.side-button:hover { filter: brightness(1.12); }
+.side-button:active { transform: translateY(2px); }
+.side-button .side-icon { width: 22px; height: 22px; }
+.side-button-primary { background: linear-gradient(180deg, #e0243f, var(--sindoor) 45%, var(--sindoor-deep)); }
+.side-button-blue { border-color: #6f97e6; background: linear-gradient(180deg, #2a5fc0, var(--nepal-blue) 45%, var(--nepal-blue-deep)); }
+
+.sidebar-foot { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 12px; }
+.side-link-small { min-height: 42px; font-size: 14px; font-weight: 700; color: var(--muted) !important; }
+.side-link-small .side-icon { width: 21px; height: 21px; color: var(--muted); }
+.sidebar-legal { margin: 2px 0 6px; padding: 0 14px; color: rgb(214 194 164 / 60%); font-size: 12px; white-space: nowrap; }
+.sidebar-legal a { color: rgb(214 194 164 / 80%) !important; text-decoration: none; }
+.sidebar-legal a:hover { color: var(--marigold-light) !important; }
+.sidebar-collapse { display: none; }
+.sidebar-collapse .side-icon { transition: transform .2s ease; }
+
+/* Wide screens can collapse the sidebar to icons. */
+@media (min-width: 1200px) {
+    .sidebar-collapse { display: flex; }
+    html.sidebar-collapsed .sidebar-collapse .side-icon { transform: scaleX(-1); }
+}
+
+/* Icon-only sidebar: tablets, and collapsed on desktop. */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .site-sidebar .side-label { display: none; }
+    .site-sidebar .side-link,
+    .site-sidebar .sidebar-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+    .site-sidebar .side-button { padding: 8px 0; }
+}
+
+html.sidebar-collapsed .site-sidebar .side-label { display: none; }
+html.sidebar-collapsed .site-sidebar .side-link,
+html.sidebar-collapsed .site-sidebar .sidebar-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+html.sidebar-collapsed .site-sidebar .side-button { padding: 8px 0; }
+
+/* Phones: top bar and slide-out drawer ------------------------------------ */
+.mobile-bar { display: none; }
+.sidebar-scrim { display: none; }
+
+@media (max-width: 767px) {
+    .mobile-bar {
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: calc(env(safe-area-inset-top) + var(--flags-height) + 6px) 12px 8px;
+        border-bottom: 1px solid rgb(212 166 74 / 30%);
+        background: rgb(26 12 6 / 88%);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .mobile-menu-button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgb(212 166 74 / 45%);
+        border-radius: 12px;
+        background: rgb(255 240 210 / 6%);
+        color: var(--cream);
+        cursor: pointer;
+    }
+
+    .mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: auto;
+        color: var(--marigold-light) !important;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .mobile-brand img { border-radius: 24%; }
+
+    .mobile-play {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 18px;
+        border: 1px solid var(--brass-light);
+        border-radius: 12px;
+        background: linear-gradient(180deg, #e0243f, var(--sindoor) 45%, var(--sindoor-deep));
+        color: #fff !important;
+        font-size: 15px;
+        font-weight: 900;
+        text-decoration: none;
+    }
+
+    .site-sidebar {
+        width: min(82vw, 290px);
+        padding-top: calc(env(safe-area-inset-top) + var(--flags-height) + 10px);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .25s ease, visibility 0s linear .25s;
+    }
+
+    .site-sidebar.is-open { transform: none; visibility: visible; transition: transform .25s ease; }
+
+    .sidebar-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 29;
+        display: block;
+        background: rgb(0 0 0 / 55%);
+    }
+
+    .sidebar-scrim[hidden] { display: none; }
+}
+
+/* The game page keeps its own controls on phones. */
+.play-page .mobile-bar { display: none; }
+.play-page .start-screen { left: var(--side-w); }
+
+@media (prefers-reduced-motion: reduce) {
+    .site-sidebar,
+    .site-sidebar.is-open { transition: none; }
+}

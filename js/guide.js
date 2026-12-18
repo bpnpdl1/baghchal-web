@@ -86,18 +86,20 @@ function updatePointer() {
     const node = boardSvg.querySelector(`[data-node-id="${nodeId}"]`);
     if (node) {
       const rect = node.getBoundingClientRect();
-      const navTop = nextBtn.getBoundingClientRect().top;
-      const lowestVisible = companion ? Math.min(navTop, companion.getBoundingClientRect().top) : navTop;
+      // On phones the lesson panel sits below the board; keep the arrow above it.
+      const panelTop = desktopQuery.matches ? window.innerHeight
+        : Math.min(nextBtn.getBoundingClientRect().top, companion ? companion.getBoundingClientRect().top : Infinity);
+      const lowestVisible = panelTop;
       if (rect.top > 8 && rect.bottom < lowestVisible - 8) target = rect;
     }
   }
 
   if (!target) {
-    pointer.classList.add('hidden');
+    pointer.hidden = true;
     return;
   }
 
-  pointer.classList.remove('hidden');
+  pointer.hidden = false;
   const half = (pointer.offsetWidth || 48) / 2;
   const x = Math.min(Math.max(target.left + target.width / 2, half + 6), window.innerWidth - half - 6);
   const y = Math.max(target.top - 6, 72);
@@ -160,8 +162,8 @@ const LESSONS = [
     phaseTag: 'Overview',
     category: 'The Board & Pieces',
     speaker: 'goat',
-    title: 'Welcome to Bagh-Chal!',
-    body: 'Namaste! Bagh-Chal (बाघचाल) is Nepal’s classic strategy battle between 4 Tigers and 20 Goats. Pieces sit on the 25 line intersections—never inside the squares.',
+    title: 'Welcome to BaghChal!',
+    body: 'Namaste! BaghChal is Nepal’s classic strategy battle between 4 Tigers and 20 Goats. Pieces sit on the 25 line intersections—never inside the squares.',
     bullets: [
       '4 Tigers start on the four outer corners (points 0, 4, 20, and 24).',
       '20 Goats start off the board and enter one at a time.',
@@ -361,16 +363,17 @@ const lessons = filteredLessons.length ? filteredLessons : LESSONS;
 const coachFilterLink = document.getElementById('guide-coach-filter');
 if (coachFilterLink && filteredLessons !== LESSONS) {
   coachFilterLink.textContent = `${coachFilter === 'goat' ? 'Coach Bakra' : 'Coach Bagh'} lessons · Show all`;
-  coachFilterLink.classList.remove('hidden');
-  coachFilterLink.classList.add('inline-flex');
+  coachFilterLink.hidden = false;
 }
 
 let currentStepIndex = 0;
 let stepState = lessons[0].buildState();
 let stepCompleted = false;
 
-// The visible bar stays slim, but the pseudo-element expands the touch target on phones.
-const DOT_BASE = `relative h-2.5 rounded-full transition before:absolute before:-inset-y-2.5 before:inset-x-0 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400`;
+// Lesson list: styled by .lesson-item plus is-current / is-done (css/site.css).
+const DOT_BASE = 'lesson-item';
+const progressFill = document.getElementById('guide-progress-fill');
+const progressText = document.getElementById('guide-progress-text');
 
 function buildProgressDots() {
   progressDots.replaceChildren();
@@ -379,7 +382,11 @@ function buildProgressDots() {
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-label', `Step ${idx + 1}: ${lesson.title}`);
-    btn.className = `${DOT_BASE} bg-gray-300/80 hover:bg-gray-400 dark:bg-gray-700`;
+    btn.className = DOT_BASE;
+    const coach = lesson.speaker === 'tiger' ? 'Coach Bagh' : 'Coach Bakra';
+    btn.innerHTML = `<span class="lesson-num">${idx + 1}</span><span class="lesson-text"><span class="lesson-name"></span><span class="lesson-meta"></span></span><span class="lesson-coach is-${lesson.speaker === 'tiger' ? 'tiger' : 'goat'}" aria-hidden="true"></span>`;
+    btn.querySelector('.lesson-name').textContent = lesson.title;
+    btn.querySelector('.lesson-meta').textContent = `${coach} · ${lesson.category}`;
     btn.addEventListener('click', () => goToStep(idx));
     progressDots.append(btn);
   });
@@ -390,13 +397,13 @@ const desktopQuery = window.matchMedia('(min-width: 1024px)');
 function updateCharacterDisplay(lesson) {
   const speaker = lesson.speaker === 'tiger' ? 'tiger' : 'goat';
   const isTiger = speaker === 'tiger';
-  // Row layout: each coach faces the bubble. Desktop column: both face the board.
-  const pose = desktopQuery.matches ? 'left' : isTiger ? 'left' : 'right';
+  // Each coach faces the speech bubble: the goat stands left of it, the tiger right.
+  const pose = isTiger ? 'left' : 'right';
   primaryImg.src = GUIDE_SPRITES[speaker][pose];
   primaryImg.alt = `${isTiger ? 'Coach Bagh' : 'Coach Bakra'} explaining ${lesson.title}`;
   primaryName.textContent = isTiger ? 'Coach Bagh' : 'Coach Bakra';
   speakerLabel.textContent = `${isTiger ? 'Coach Bagh' : 'Coach Bakra'} says`;
-  companion.classList.toggle('flex-row-reverse', isTiger);
+  companion.classList.toggle('is-tiger', isTiger);
   speechBubble?.classList.toggle('is-right', isTiger);
 }
 
@@ -442,29 +449,36 @@ function renderStep() {
 
   if (!lesson.interactive) {
     taskBadge.textContent = 'Observe & Learn';
-    taskBadge.className = 'rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-300';
+    taskBadge.className = 'guide-badge is-observe';
     resetStepBtn.hidden = true;
   } else if (stepCompleted) {
     taskBadge.textContent = 'Completed ✓';
-    taskBadge.className = 'rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300';
+    taskBadge.className = 'guide-badge is-done';
     resetStepBtn.hidden = false;
   } else {
     taskBadge.textContent = 'Interactive Practice';
-    taskBadge.className = 'rounded-full bg-blue-100 px-3 py-1.5 text-xs font-bold text-blue-800 dark:bg-blue-950/50 dark:text-blue-300';
+    taskBadge.className = 'guide-badge is-practice';
     resetStepBtn.hidden = true;
   }
 
   updateCharacterDisplay(lesson);
 
+  if (progressFill) progressFill.style.width = `${((currentStepIndex + 1) / lessons.length) * 100}%`;
+  if (progressText) progressText.textContent = `${currentStepIndex + 1} / ${lessons.length}`;
+
   const dots = [...progressDots.children];
   dots.forEach((dot, idx) => {
     dot.setAttribute('aria-selected', String(idx === currentStepIndex));
     if (idx === currentStepIndex) {
-      dot.className = `${DOT_BASE} bg-amber-500 dark:bg-amber-400`;
+      dot.className = `${DOT_BASE} is-current`;
+      // Phones show the lessons as a sideways row: keep the current one in view.
+      if (progressDots.scrollWidth > progressDots.clientWidth) {
+        progressDots.scrollLeft = dot.offsetLeft - (progressDots.clientWidth - dot.offsetWidth) / 2;
+      }
     } else if (idx < currentStepIndex) {
-      dot.className = `${DOT_BASE} bg-amber-500/45 hover:bg-amber-500/70 dark:bg-amber-400/45`;
+      dot.className = `${DOT_BASE} is-done`;
     } else {
-      dot.className = `${DOT_BASE} bg-gray-300/80 hover:bg-gray-400 dark:bg-gray-700`;
+      dot.className = DOT_BASE;
     }
   });
 
@@ -586,8 +600,7 @@ nextBtn.addEventListener('click', () => {
   if (currentStepIndex < lessons.length - 1) {
     goToStep(currentStepIndex + 1);
   } else {
-    const prefix = location.pathname.startsWith('/bagh-chal') ? '/bagh-chal' : '';
-    window.location.href = `${prefix}/choose.html`;
+    window.location.href = './play.html';
   }
 });
 

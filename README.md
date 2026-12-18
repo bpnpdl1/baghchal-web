@@ -1,6 +1,6 @@
-﻿# Bagh-Chal 
+# BaghChal 
  
-Standalone static site for the traditional Nepali Bagh-Chal game.
+Standalone static site for the traditional Nepali BaghChal game.
 
 The home page introduces the game and links to [Choose](./choose.html), where players pick a mode and side before starting the game on [Play](./play.html). The [About](./about.html) page explains the rules, the [Guide](./guide.html) page is an interactive, step-by-step tutorial with guided practice for placements, movements, captures, and win conditions, and the [Download](./download.html) page announces the upcoming mobile app.
 

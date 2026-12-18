@@ -24,48 +24,97 @@ const resultTitle = document.getElementById('game-result-title');
 const resultMessage = document.getElementById('game-result-message');
 const gameStateBadge = document.getElementById('game-state-badge');
 const newGameButton = document.getElementById('new-game-button');
-const undoButton = document.getElementById('undo-button');
 const rulesButton = document.getElementById('rules-button');
 const rulesDialog = document.getElementById('rules-modal');
 const soundButton = document.getElementById('sound-button');
 const modeInputs = [...document.querySelectorAll('input[name="game-mode"]')];
 const sideInputs = [...document.querySelectorAll('input[name="player-side"]')];
+const difficultyInputs = [...document.querySelectorAll('input[name="difficulty"]')];
 const sideOptions = document.getElementById('player-side-options');
 let state = initializeGame();
+const query = new URLSearchParams(window.location.search);
+const requestedMode = query.get('game-mode');
 const storedMode = readPreference('baghchal:gameMode');
-let gameMode = storedMode === 'computer' || storedMode === 'pvp'
-  ? storedMode
-  : modeInputs.find(input => input.checked)?.value || 'pvp';
+let gameMode = requestedMode === 'computer' || requestedMode === 'pvp'
+  ? requestedMode
+  : storedMode === 'computer' || storedMode === 'pvp'
+    ? storedMode
+    : modeInputs.find(input => input.checked)?.value || 'pvp';
+const requestedSide = query.get('player-side');
 const storedSide = readPreference('baghchal:playerSide');
-let playerSide = storedSide === 'tiger' || storedSide === 'goat' ? storedSide : 'goat';
+let playerSide = requestedSide === 'tiger' || requestedSide === 'goat'
+  ? requestedSide
+  : storedSide === 'tiger' || storedSide === 'goat' ? storedSide : 'goat';
+const DIFFICULTIES = ['easy', 'medium', 'challenging', 'hard'];
+const difficultyInput = difficultyInputs.find(input => input.checked);
+const requestedDifficulty = query.get('difficulty');
+const storedDifficulty = readPreference('baghchal:difficulty');
+let difficulty = DIFFICULTIES.includes(requestedDifficulty)
+  ? requestedDifficulty
+  : DIFFICULTIES.includes(difficultyInput?.value)
+    ? difficultyInput.value
+    : DIFFICULTIES.includes(storedDifficulty) ? storedDifficulty : 'medium';
 let soundEnabled = isSoundEnabled();
 let aiTimer = null;
 let isThinking = false;
-const history = [];
-const HISTORY_LIMIT = 100;
-const MAX_UNDO_USES = 3;
-let undoUses = 0;
 let announcedWinner = null;
+let resultTimer = null;
+let capturesSeen = 0;
+const CAPTURE_PAUSE_MS = 1600;
+// Time for the winning move and the board celebration before the result dialog.
+const RESULT_DELAY_MS = 2000;
+let lastPhase = 'placement';
+let lastTrappedCount = 0;
+// Online matches: an adapter from the online module (see startGame below).
+let online = null;
+// Pages with their own start menu (body data-autostart="false") wait for
+// startGame() instead of starting from saved preferences, so no computer
+// move can play behind the menu.
+if (document.body.dataset.autostart === 'false') gameMode = 'pvp';
 modeInputs.forEach(input => { input.checked = input.value === gameMode; });
 sideInputs.forEach(input => { input.checked = input.value === playerSide; });
+difficultyInputs.forEach(input => { input.checked = input.value === difficulty; });
 
 function updatePlayerSideOptions() {
   sideOptions.hidden = gameMode !== 'computer';
-}
-
-function cloneState(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
-function saveHistorySnapshot() {
-  history.push(cloneState(state));
-  if (history.length > HISTORY_LIMIT) history.shift();
 }
 
 function updateSoundButton() {
   soundButton.textContent = `Sound: ${soundEnabled ? 'On' : 'Off'}`;
   soundButton.setAttribute('aria-pressed', String(soundEnabled));
   soundButton.setAttribute('aria-label', `${soundEnabled ? 'Mute' : 'Enable'} game sounds`);
+}
+
+// Lets the stylesheet colour the HUD for the side to move or the winner.
+function renderTurnMarker() {
+  document.body.dataset.turn = state.winner ? `${state.winner}-won` : state.turn;
+}
+
+const sideName = side => side === 'tiger' ? 'Tigers' : 'Goats';
+
+// Online: true while it is not this player's move (or the connection is not ready).
+function isRemoteTurn() {
+  return gameMode === 'online' && !state.winner && (state.turn !== playerSide || !online?.canMove());
+}
+
+// Win or loss from the human's point of view; same-device games always celebrate.
+function outcomeSound() {
+  return (gameMode === 'computer' || gameMode === 'online') && state.winner !== playerSide ? 'defeat' : 'victory';
+}
+
+function notifyLocalMove(move) {
+  if (gameMode === 'online' && online) online.onLocalMove(move);
+}
+
+// Sounds for changes that can follow any move: a Tiger newly trapped, or the
+// switch to the Movement Phase. Played just after the move's own sound.
+function playStateChangeSounds(trappedCount) {
+  if (!state.winner) {
+    if (state.phase === 'movement' && lastPhase === 'placement') window.setTimeout(() => playSound('phase'), 220);
+    else if (trappedCount > lastTrappedCount) window.setTimeout(() => playSound('trap'), 220);
+  }
+  lastPhase = state.phase;
+  lastTrappedCount = trappedCount;
 }
 
 function renderGame() {
@@ -77,60 +126,73 @@ function renderGame() {
   }
 
   gameStateBadge.textContent = state.winner ? 'Game complete' : state.goatsPlaced > 0 ? 'In progress' : 'Ready to play';
+  renderTurnMarker();
 
+  const opponent = online?.opponentLabel() || 'Your friend';
   document.getElementById('current-turn').textContent = state.winner
     ? `${state.winner === 'tiger' ? 'Tigers' : 'Goats'} Win`
-    : isThinking ? `Computer (${computerSide === 'tiger' ? 'Tigers' : 'Goats'}) is thinking...` : state.turn === 'goat' ? "Goat's Turn" : "Tiger's Turn";
+    : gameMode === 'online' ? (state.turn === playerSide ? 'Your Turn' : `${opponent}'s Turn`)
+    : isThinking ? 'Computer thinking…' : state.turn === 'goat' ? "Goat's Turn" : "Tiger's Turn";
   document.getElementById('current-phase').textContent = state.phase === 'placement' ? 'Placement Phase' : 'Movement Phase';
   document.getElementById('current-phase-help').textContent = state.winner
     ? 'Start a new game to play again.'
     : isThinking ? `The computer is choosing a ${computerSide === 'tiger' ? 'Tiger move' : state.phase === 'placement' ? 'Goat placement' : 'Goat move'}.`
+      : gameMode === 'online' ? `You play as the ${sideName(playerSide)}; ${opponent.toLowerCase() === 'your friend' ? 'your friend' : opponent} plays as the ${sideName(playerSide === 'tiger' ? 'goat' : 'tiger')}.`
       : gameMode === 'computer' ? `You play as the ${playerSide === 'tiger' ? 'Tigers' : 'Goats'}; the computer plays as the ${computerSide === 'tiger' ? 'Tigers' : 'Goats'}.`
         : state.phase === 'placement'
           ? 'Place goats one at a time; Tigers move between placements.'
           : state.turn === 'goat' ? 'Move a Goat one connected step.' : 'Tigers may move or capture along connected lines.';
   document.getElementById('goats-placed').textContent = String(state.goatsPlaced);
   document.getElementById('goats-captured').textContent = String(state.goatsCaptured);
-  const undoUsesRemaining = MAX_UNDO_USES - undoUses;
-  undoButton.disabled = history.length === 0 || undoUsesRemaining === 0;
-  undoButton.textContent = `Undo (${undoUsesRemaining} left)`;
-  undoButton.setAttribute('aria-label', history.length && undoUsesRemaining
-    ? `Undo last move; ${undoUsesRemaining} undo${undoUsesRemaining === 1 ? '' : 'es'} remaining`
-    : undoUsesRemaining === 0 ? 'Undo unavailable; the three undo uses have been used' : 'Undo unavailable; no moves to undo');
 
-  const interactionDisabled = Boolean(state.winner || isThinking || computerTurn);
+  const interactionDisabled = Boolean(state.winner || isThinking || computerTurn || isRemoteTurn());
   const legalMoves = interactionDisabled || state.selectedNode === null ? [] : state.turn === 'tiger'
     ? getLegalTigerMoves(state).map(move => ({ ...move, kind: 'tiger' }))
     : getGoatMoves(state, state.selectedNode).map(to => ({ from: state.selectedNode, to, capture: null, kind: 'goat' }));
-  renderBoard(boardElement, state.board, state.selectedNode, legalMoves, getTrappedTigers(state), Boolean(state.winner), interactionDisabled);
+  const trappedTigers = getTrappedTigers(state);
+  renderBoard(boardElement, state.board, state.selectedNode, legalMoves, trappedTigers, Boolean(state.winner), interactionDisabled);
+  playStateChangeSounds(trappedTigers.length);
 
   if (state.winner) {
     resultTitle.textContent = state.winner === 'tiger' ? 'Tigers Win!' : 'Goats Win!';
-    resultMessage.textContent = state.winner === 'tiger'
+    resultMessage.textContent = online?.resultMessage?.(state) || (state.winner === 'tiger'
       ? 'The Tigers have captured five goats.'
-      : 'All four Tigers are trapped with no legal move.';
-    if (!resultDialog.open) {
-      resultDialog.showModal();
-      document.getElementById('result-new-game').focus();
-      if (announcedWinner !== state.winner) playSound('victory');
+      : 'All four Tigers are trapped with no legal move.');
+    if (!resultDialog.open && resultTimer === null) {
+      const isNewResult = announcedWinner !== state.winner;
+      const openResult = () => {
+        resultTimer = null;
+        if (!state.winner || resultDialog.open) return;
+        resultDialog.showModal();
+        document.getElementById('result-new-game').focus();
+        if (isNewResult) playSound(outcomeSound());
+      };
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (isNewResult && !reduceMotion) resultTimer = window.setTimeout(openResult, RESULT_DELAY_MS);
+      else openResult();
     }
     announcedWinner = state.winner;
-  } else if (resultDialog.open) {
-    resultDialog.close();
-    announcedWinner = null;
   } else {
+    if (resultTimer !== null) {
+      window.clearTimeout(resultTimer);
+      resultTimer = null;
+    }
+    if (resultDialog.open) resultDialog.close();
     announcedWinner = null;
   }
 
-  if (computerTurn && aiTimer === null) aiTimer = window.setTimeout(playComputerTurn, 420);
+  // After a capture the computer waits a little so the capture can be seen.
+  const freshCapture = state.goatsCaptured > capturesSeen;
+  capturesSeen = state.goatsCaptured;
+  if (computerTurn && aiTimer === null) aiTimer = window.setTimeout(playComputerTurn, freshCapture ? CAPTURE_PAUSE_MS : 420);
 }
 
 function handleNodeActivate(node) {
-  if (!canHumanInteract(state, gameMode, isThinking, playerSide)) return;
+  if (!canHumanInteract(state, gameMode, isThinking, playerSide) || isRemoteTurn()) return;
   if (state.turn === 'goat') {
     if (state.phase === 'placement' && isNodeEmpty(state, node) && state.goatsAvailable > 0) {
-      saveHistorySnapshot();
-      if (!placeGoat(state, node)) { history.pop(); return; }
+      if (!placeGoat(state, node)) return;
+      notifyLocalMove({ type: 'place', to: node });
       playSound('placement', 'goat');
       statusElement.textContent = state.winner
         ? 'All four Tigers are trapped. Goats win!'
@@ -141,6 +203,7 @@ function handleNodeActivate(node) {
       return;
     }
     if (state.phase !== 'movement') {
+      playSound('invalid');
       if (state.board[node] === 'goat') statusElement.textContent = 'Goats cannot move until all 20 have been placed.';
       return;
     }
@@ -154,13 +217,16 @@ function handleNodeActivate(node) {
       return;
     }
     if (state.selectedNode !== null && isNodeEmpty(state, node) && getGoatMoves(state, state.selectedNode).includes(node)) {
-      saveHistorySnapshot();
-      if (!moveGoat(state, state.selectedNode, node)) { history.pop(); return; }
+      const from = state.selectedNode;
+      if (!moveGoat(state, from, node)) return;
+      notifyLocalMove({ type: 'move', from, to: node });
       playSound('move', 'goat');
       statusElement.textContent = state.winner
         ? 'All four Tigers are trapped. Goats win!'
         : `Goat moved to point ${node}. Tiger's Turn.`;
       renderGame();
+    } else if (state.selectedNode !== null && isNodeEmpty(state, node)) {
+      playSound('invalid');
     }
     return;
   }
@@ -177,10 +243,14 @@ function handleNodeActivate(node) {
 
   if (state.selectedNode !== null && isNodeEmpty(state, node)) {
     const legalMove = getLegalTigerMoves(state, state.selectedNode).some(move => move.to === node);
-    if (!legalMove) return;
-    saveHistorySnapshot();
-    const result = moveTiger(state, state.selectedNode, node);
-    if (!result) { history.pop(); return; }
+    if (!legalMove) {
+      playSound('invalid');
+      return;
+    }
+    const from = state.selectedNode;
+    const result = moveTiger(state, from, node);
+    if (!result) return;
+    notifyLocalMove({ type: 'move', from, to: node });
     playSound(result.captured ? 'capture' : 'move', 'tiger');
     statusElement.textContent = state.winner === 'goat'
       ? 'All four Tigers are trapped. Goats win!'
@@ -209,18 +279,16 @@ function playComputerTurn() {
   if (!isThinking || !isComputerTurn(state, gameMode, playerSide)) return;
 
   if (state.turn === 'goat') {
-    const action = chooseGoatMove(state);
+    const action = chooseGoatMove(state, difficulty);
     const isLegal = action && getAllGoatActions(state).some(move => move.type === action.type && move.from === action.from && move.to === action.to);
     if (!isLegal) {
       checkWinner(state);
       reportComputerFailure(state.winner ? 'Game over.' : 'The computer could not find a legal Goat action.');
       return;
     }
-    saveHistorySnapshot();
     const succeeded = action.type === 'place' ? placeGoat(state, action.to) : moveGoat(state, action.from, action.to);
     isThinking = false;
     if (!succeeded) {
-      history.pop();
       reportComputerFailure('The computer could not complete that Goat action.');
       return;
     }
@@ -232,7 +300,7 @@ function playComputerTurn() {
     return;
   }
 
-  const action = chooseTigerMove(state);
+  const action = chooseTigerMove(state, difficulty);
   if (!action) {
     checkWinner(state);
     reportComputerFailure(state.winner === 'goat' ? 'All four Tigers are trapped. Goats win!' : 'The computer could not find a legal Tiger move.');
@@ -244,11 +312,9 @@ function playComputerTurn() {
     reportComputerFailure('The computer selected an invalid move. Start a new game to try again.');
     return;
   }
-  saveHistorySnapshot();
   const result = moveTiger(state, action.from, action.to);
   isThinking = false;
   if (!result) {
-    history.pop();
     checkWinner(state);
     reportComputerFailure(state.winner ? 'Game over.' : 'The computer could not complete that move. Start a new game to try again.');
     return;
@@ -265,33 +331,32 @@ function playComputerTurn() {
 }
 
 function resetGame(message = 'New game started. Goat places first.', focus = true) {
+  if (gameMode === 'online') {
+    online?.onNewGame();
+    return;
+  }
+  restartLocalGame(message, focus);
+}
+
+function cancelComputerTurn() {
   if (aiTimer !== null) window.clearTimeout(aiTimer);
   aiTimer = null;
   isThinking = false;
-  history.length = 0;
-  undoUses = 0;
+}
+
+function restartLocalGame(message, focus) {
+  if (aiTimer !== null) window.clearTimeout(aiTimer);
+  aiTimer = null;
+  isThinking = false;
   announcedWinner = null;
+  lastPhase = 'placement';
+  lastTrappedCount = 0;
   state = initializeGame();
+  playSound('newgame');
   statusElement.textContent = message;
   if (resultDialog.open) resultDialog.close();
   renderGame();
   if (focus) newGameButton.focus();
-}
-
-function undoMove() {
-  if (!history.length || undoUses >= MAX_UNDO_USES) return;
-  if (aiTimer !== null) window.clearTimeout(aiTimer);
-  aiTimer = null;
-  isThinking = false;
-  let previous = history.pop();
-  if (gameMode === 'computer' && state.turn === playerSide && previous.turn !== playerSide && history.length) {
-    previous = history.pop();
-  }
-  state = cloneState(previous);
-  undoUses += 1;
-  announcedWinner = null;
-  statusElement.textContent = 'Last move undone.';
-  renderGame();
 }
 
 function changeGameMode(event) {
@@ -323,7 +388,6 @@ function changePlayerSide(event) {
 
 mountBoard(boardElement, handleNodeActivate);
 newGameButton.addEventListener('click', () => resetGame());
-undoButton.addEventListener('click', undoMove);
 rulesButton.addEventListener('click', () => {
   rulesDialog.showModal();
   document.getElementById('rules-close').focus();
@@ -341,6 +405,75 @@ document.getElementById('result-close').addEventListener('click', () => resultDi
 resultDialog.addEventListener('close', () => newGameButton.focus());
 modeInputs.forEach(input => input.addEventListener('change', changeGameMode));
 sideInputs.forEach(input => input.addEventListener('change', changePlayerSide));
+difficultyInputs.forEach(input => input.addEventListener('change', event => {
+  if (!DIFFICULTIES.includes(event.currentTarget.value)) return;
+  difficulty = event.currentTarget.value;
+  writePreference('baghchal:difficulty', difficulty);
+}));
 updatePlayerSideOptions();
 updateSoundButton();
 renderGame();
+
+// API for pages with a start menu and for online play ----------------------------
+
+// Starts a fresh game. mode: 'computer' | 'pvp' | 'online'. For online games
+// pass an adapter: { canMove(), opponentLabel(), onLocalMove(move), onNewGame(), resultMessage?(state) }.
+export function startGame({ mode, side = playerSide, level = difficulty, adapter = null, message } = {}) {
+  cancelComputerTurn();
+  gameMode = ['computer', 'pvp', 'online'].includes(mode) ? mode : 'pvp';
+  playerSide = side === 'tiger' ? 'tiger' : 'goat';
+  difficulty = DIFFICULTIES.includes(level) ? level : difficulty;
+  online = gameMode === 'online' ? adapter : null;
+  if (gameMode !== 'online') {
+    writePreference('baghchal:gameMode', gameMode);
+    writePreference('baghchal:playerSide', playerSide);
+    writePreference('baghchal:difficulty', difficulty);
+  }
+  modeInputs.forEach(input => { input.checked = input.value === gameMode; });
+  sideInputs.forEach(input => { input.checked = input.value === playerSide; });
+  difficultyInputs.forEach(input => { input.checked = input.value === difficulty; });
+  updatePlayerSideOptions();
+  restartLocalGame(message || (gameMode === 'online' ? 'Connecting…' : 'New game started. Goat places first.'), false);
+}
+
+// Replaces the board with a state received from the server. lastMove is the
+// move that produced it ({ type, by, captured }) and picks the sound to play;
+// silent skips sounds (first load, resync after reconnecting).
+export function loadRemoteState(remote, { lastMove = null, silent = false, message } = {}) {
+  cancelComputerTurn();
+  const previousWinner = state.winner;
+  state = { ...remote, board: [...remote.board], selectedNode: null };
+  const trappedCount = getTrappedTigers(state).length;
+  if (silent || lastMove?.type === 'rematch') {
+    lastPhase = state.phase;
+    lastTrappedCount = trappedCount;
+    announcedWinner = silent ? state.winner : null;
+  }
+  if (!silent && lastMove) {
+    if (lastMove.type === 'rematch') playSound('newgame');
+    else if (lastMove.type === 'place') playSound('placement', 'goat');
+    else if (lastMove.type === 'move' && lastMove.by === 'tiger') playSound(lastMove.captured ? 'capture' : 'move', 'tiger');
+    else if (lastMove.type === 'move') playSound('move', 'goat');
+  }
+  if (!state.winner && previousWinner && resultDialog.open) resultDialog.close();
+  if (message) statusElement.textContent = message;
+  renderGame();
+}
+
+// Re-renders after the online adapter's own status changes (connected, opponent joined…).
+export function refreshGame(message) {
+  if (message) statusElement.textContent = message;
+  renderGame();
+}
+
+// Stops any pending computer move and detaches online play (used when leaving to the menu).
+export function stopGame() {
+  cancelComputerTurn();
+  online = null;
+  gameMode = 'pvp';
+  if (resultDialog.open) resultDialog.close();
+}
+
+export function getGameState() {
+  return { ...state, board: [...state.board] };
+}

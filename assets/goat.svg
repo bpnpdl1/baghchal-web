@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="800px" height="800px" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Goat Face</title>
-  <desc id="desc">Original cartoon goat face icon designed to pair with a colorful tiger icon for a Bagh-Chal game.</desc>
+  <desc id="desc">Original cartoon goat face icon designed to pair with a colorful tiger icon for a BaghChal game.</desc>
 
   <!-- horns -->
   <path d="M35 28C24 24 19 14 22 7c8 3 15 10 18 21z" fill="#d5a25a"/>
