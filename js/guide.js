@@ -600,7 +600,7 @@ nextBtn.addEventListener('click', () => {
   if (currentStepIndex < lessons.length - 1) {
     goToStep(currentStepIndex + 1);
   } else {
-    window.location.href = './play.html';
+    window.location.href = './play';
   }
 });
 

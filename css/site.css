@@ -517,10 +517,20 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
     color: var(--cream);
     font-size: 14px;
     font-weight: 700;
-    opacity: .7;
+    line-height: 1.1;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+    transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.store-badge svg { width: 22px; height: 22px; }
+.store-badge:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(255 255 255 / 35%), 0 6px 16px rgb(0 0 0 / 30%); }
+.store-badge:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+.store-badge small { display: block; font-size: 11px; font-weight: 500; opacity: .8; }
+.store-badge span { font-size: 17px; }
+.store-badge svg { width: 26px; height: 26px; }
+
+@media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } .store-badge:hover { transform: none; } }
 
 .coming-soon { text-align: center; }
 .coming-soon .btn-row { justify-content: center; }

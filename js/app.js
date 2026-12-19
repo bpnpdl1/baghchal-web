@@ -513,7 +513,7 @@ copyButton?.addEventListener('click', async () => {
 });
 // Website: share an invite link that opens straight into the game.
 function inviteUrl(code) {
-  return new URL(`play.html?join=${encodeURIComponent(code)}`, window.location.href).href;
+  return new URL(`play?join=${encodeURIComponent(code)}`, window.location.href).href;
 }
 
 let shareTimer = null;

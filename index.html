@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="./css/sidebar.css">
     <link rel="stylesheet" href="./css/site.css">
     <script>try { if (localStorage.getItem('baghchal:sidebarCollapsed') === '1') document.documentElement.classList.add('sidebar-collapsed'); } catch (error) {}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "BaghChal", "url": "https://baghchal.tech/", "logo": "https://baghchal.tech/assets/icon.png", "sameAs": ["https://www.facebook.com/people/BaghChal/61595074900006/"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "BaghChal", "url": "https://baghchal.tech/", "logo": "https://baghchal.tech/assets/icon.png", "sameAs": ["https://www.facebook.com/people/BaghChal/61595074900006/", "https://play.google.com/store/apps/details?id=com.sajilo.baghchal"]}</script>
 </head>
 <body class="site-page">
     <div class="prayer-flags" aria-hidden="true"></div>
@@ -47,7 +47,7 @@
     <header class="mobile-bar">
         <button type="button" class="mobile-menu-button" aria-label="Open navigation menu" aria-controls="site-sidebar" aria-expanded="false" data-sidebar-toggle><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <a class="mobile-brand" href="./"><img src="./assets/logo-64.png" alt="" width="32" height="32"><span>BaghChal</span></a>
-        <a class="mobile-play" href="./play.html">Play</a>
+        <a class="mobile-play" href="./play">Play</a>
     </header>
     <aside id="site-sidebar" class="site-sidebar" aria-label="Main navigation">
         <a class="sidebar-brand" href="./" title="BaghChal home">
@@ -56,20 +56,20 @@
         </a>
         <nav class="sidebar-nav" aria-label="Main">
                 <a class="side-link" href="./" title="Home" aria-current="page"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span class="side-label">Home</span></a>
-                <a class="side-link" href="./play.html" title="Play"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span class="side-label">Play</span></a>
-                <a class="side-link" href="./play.html#computer" title="Computer"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span class="side-label">Computer</span></a>
-                <a class="side-link" href="./guide.html" title="Learn"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.5 3.5 2.3 5.5 2.3s3.9-.8 5.5-2.3V11M21.5 9v5"/></svg><span class="side-label">Learn</span></a>
-                <a class="side-link" href="./about.html" title="Rules"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg><span class="side-label">Rules</span></a>
-                <a class="side-link" href="./download.html" title="App"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="side-label">App</span></a>
+                <a class="side-link" href="./play" title="Play"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span class="side-label">Play</span></a>
+                <a class="side-link" href="./play#computer" title="Computer"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span class="side-label">Computer</span></a>
+                <a class="side-link" href="./guide" title="Learn"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.5 3.5 2.3 5.5 2.3s3.9-.8 5.5-2.3V11M21.5 9v5"/></svg><span class="side-label">Learn</span></a>
+                <a class="side-link" href="./about" title="Rules"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg><span class="side-label">Rules</span></a>
+                <a class="side-link" href="./download" title="App"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="side-label">App</span></a>
         </nav>
         <div class="sidebar-actions">
-            <a class="side-button side-button-primary" href="./play.html" title="Play now"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span class="side-label">Play Now</span></a>
-            <a class="side-button side-button-blue" href="./guide.html" title="Learn to play"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.5 3.5 2.3 5.5 2.3s3.9-.8 5.5-2.3V11M21.5 9v5"/></svg><span class="side-label">Learn to Play</span></a>
+            <a class="side-button side-button-primary" href="./play" title="Play now"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span class="side-label">Play Now</span></a>
+            <a class="side-button side-button-blue" href="./guide" title="Learn to play"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.5 3.5 2.3 5.5 2.3s3.9-.8 5.5-2.3V11M21.5 9v5"/></svg><span class="side-label">Learn to Play</span></a>
         </div>
         <div class="sidebar-foot">
             <a class="side-link side-link-small" href="https://www.facebook.com/people/BaghChal/61595074900006/" target="_blank" rel="noopener noreferrer" title="BaghChal on Facebook"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#1877f2" stroke="none"/><path fill="#fff" stroke="none" d="M13.4 21.9v-7.4h2.4l.4-2.8h-2.8V9.9c0-.8.3-1.4 1.5-1.4h1.4V6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.6v2.2H8.3v2.8h2.4v7.2z"/></svg><span class="side-label">Facebook</span></a>
             <a class="side-link side-link-small" href="https://www.bpnpdl.com.np/" target="_blank" rel="noopener noreferrer" title="Developer"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span class="side-label">Developer</span></a>
-            <p class="sidebar-legal side-label"><a href="./privacy-policy.html">Privacy</a> &middot; <a href="./terms-of-service.html">Terms</a></p>
+            <p class="sidebar-legal side-label"><a href="./privacy-policy">Privacy</a> &middot; <a href="./terms-of-service">Terms</a></p>
             <button type="button" class="side-link side-link-small sidebar-collapse" data-sidebar-collapse aria-pressed="false" title="Collapse sidebar"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 7-5 5 5 5M18 7l-5 5 5 5"/></svg><span class="side-label">Collapse</span></button>
         </div>
     </aside>
@@ -99,11 +99,11 @@
                     <li><strong>2</strong> Players</li>
                 </ul>
                 <div class="hero-actions">
-                    <a class="play-option play-option-primary" href="./play.html#computer">
+                    <a class="play-option play-option-primary" href="./play#computer">
                         <span class="play-option-icon is-computer" aria-hidden="true"></span>
                         <span><span class="play-option-title">Play Computer</span><span class="play-option-desc">Test yourself against the AI</span></span>
                     </a>
-                    <a class="play-option" href="./play.html">
+                    <a class="play-option" href="./play">
                         <span class="play-option-icon is-local" aria-hidden="true"></span>
                         <span><span class="play-option-title">2 Players</span><span class="play-option-desc">Take turns on one device</span></span>
                     </a>
@@ -121,9 +121,9 @@
                 <h2 id="learn-title">Learn with Coach Bakra and Coach Bagh</h2>
                 <p>Eight short interactive lessons take you from your first goat placement to trapping all four tigers. Practice every move on a real board.</p>
                 <div class="feature-actions">
-                    <a class="btn btn-primary" href="./guide.html">Start the lessons</a>
-                    <a class="btn" href="./guide.html#coach=goat">Goat lessons</a>
-                    <a class="btn" href="./guide.html#coach=tiger">Tiger lessons</a>
+                    <a class="btn btn-primary" href="./guide">Start the lessons</a>
+                    <a class="btn" href="./guide#coach=goat">Goat lessons</a>
+                    <a class="btn" href="./guide#coach=tiger">Tiger lessons</a>
                 </div>
             </div>
         </section>
@@ -146,8 +146,8 @@
                 <h2 id="sides-title">Tigers or Goats?</h2>
                 <p>BaghChal is a traditional game from Nepal where the two sides play completely differently: four hunters against a patient herd. Try both against the computer and find your side.</p>
                 <div class="feature-actions">
-                    <a class="btn btn-primary" href="./play.html#computer">Play the computer</a>
-                    <a class="btn" href="./about.html">Read the rules</a>
+                    <a class="btn btn-primary" href="./play#computer">Play the computer</a>
+                    <a class="btn" href="./about">Read the rules</a>
                 </div>
             </div>
         </section>
@@ -155,11 +155,12 @@
         <section class="app-banner wood-card" aria-labelledby="app-title">
             <img src="./assets/logo-64.png" alt="" width="64" height="64">
             <div>
-                <h2 id="app-title">Mobile app coming soon</h2>
-                <p>BaghChal is coming to your phone. Until then, the full game works right here in your browser.</p>
+                <h2 id="app-title">Now on Google Play</h2>
+                <p>Take BaghChal with you. The Android app is free on Google Play.</p>
             </div>
             <div class="banner-actions">
-                <a class="btn" href="./download.html">Learn more</a>
+                <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.sajilo.baghchal" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+                <a class="btn" href="./download">Learn more</a>
                 <a class="btn btn-facebook" href="https://www.facebook.com/people/BaghChal/61595074900006/" target="_blank" rel="noopener noreferrer"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#1877f2" stroke="none"/><path fill="#fff" stroke="none" d="M13.4 21.9v-7.4h2.4l.4-2.8h-2.8V9.9c0-.8.3-1.4 1.5-1.4h1.4V6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.6v2.2H8.3v2.8h2.4v7.2z"/></svg>Follow for updates</a>
             </div>
         </section>
@@ -173,7 +174,7 @@
                 </a>
                 <p>The classic strategy game of tigers and goats, free to play in your browser.</p>
                 <div class="footer-actions">
-                    <a class="btn btn-primary btn-small" href="./play.html">Play now</a>
+                    <a class="btn btn-primary btn-small" href="./play">Play now</a>
                     <a class="btn btn-facebook btn-small" href="https://www.facebook.com/people/BaghChal/61595074900006/" target="_blank" rel="noopener noreferrer"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#1877f2" stroke="none"/><path fill="#fff" stroke="none" d="M13.4 21.9v-7.4h2.4l.4-2.8h-2.8V9.9c0-.8.3-1.4 1.5-1.4h1.4V6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.6v2.2H8.3v2.8h2.4v7.2z"/></svg>Follow on Facebook</a>
                 </div>
             </div>
@@ -181,18 +182,18 @@
                 <div>
                     <h2>Play</h2>
                     <ul>
-                        <li><a href="./play.html#computer">Play the computer</a></li>
-                        <li><a href="./play.html">2 Players</a></li>
-                        <li><a href="./guide.html">Interactive guide</a></li>
+                        <li><a href="./play#computer">Play the computer</a></li>
+                        <li><a href="./play">2 Players</a></li>
+                        <li><a href="./guide">Interactive guide</a></li>
                     </ul>
                 </div>
                 <div>
                     <h2>Info</h2>
                     <ul>
-                        <li><a href="./about.html">About and rules</a></li>
-                        <li><a href="./download.html">Mobile app</a></li>
-                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="./about">About and rules</a></li>
+                        <li><a href="./download">Mobile app</a></li>
+                        <li><a href="./privacy-policy">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service">Terms of Service</a></li>
                     </ul>
                 </div>
                 <div>
