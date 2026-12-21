@@ -25,7 +25,7 @@ Rendered with [Remotion](https://remotion.dev) (React → frame-by-frame MP4).
 - Every move has a sound; animations are cued to word timestamps from the voiceover.
 
 ## Chapter cards (spoken part titles)
-- `src/scenes/ChapterCard.tsx`: a card before each of parts 2–6 with "Bhag N", the title (Roman and Devanagari), and a chapter road along the bottom where a goat hops to the current stop.
+- `src/scenes/ChapterCard.tsx`: a card before each of parts 2–6 with a tiger or goat tile, the title (Roman and Devanagari), and a chapter road along the bottom where a goat hops to the current stop.
 - Transitions (`src/components/transitions.tsx`): `cardIn` (lesson sinks back, card rises over it) and `diveIn` (camera dives through the card into the lesson).
 - Title voice: `public/vo-titles/partN.wav`, made with Microsoft Edge neural TTS (`ne-NP-SagarNeural`, +14 Hz, -4 %), then cleaned to -16 LUFS. Lines and timings are in `CHAPTERS` in `src/timing.ts`.
 - To use your own recording instead, replace `public/vo-titles/partN.wav` and update `vo` (clip length) and `at` (when the title words start) in `CHAPTERS`.

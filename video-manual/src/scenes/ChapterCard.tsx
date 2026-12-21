@@ -63,7 +63,7 @@ const Road: React.FC<{ idx: number }> = ({ idx }) => {
             <div style={{ position: 'absolute', left: STOP_X[i] - 32, top: ROAD_Y - 32, width: 64, height: 64, borderRadius: '50%', transform: `scale(${sc})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontWeight: 800, fontSize: 32, background: cur ? C.sindoor : done ? C.brass : 'transparent', border: cur || done ? `4px solid ${cur ? C.marigoldLight : C.brassLight}` : `4px dashed rgba(247,236,216,0.4)`, color: cur ? '#fff' : done ? C.woodDark : 'rgba(247,236,216,0.55)', boxShadow: cur || done ? '0 6px 14px rgba(0,0,0,0.35)' : undefined }}>
               {done ? (
                 <svg width={34} height={34} viewBox="0 0 34 34"><path d="M 6 18 L 14 26 L 28 8" stroke={C.woodDark} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              ) : ch.part}
+              ) : cur ? <div style={{ width: 16, height: 16, borderRadius: '50%', background: '#fff' }} /> : null}
             </div>
             <div style={{ position: 'absolute', left: STOP_X[i] - 130, width: 260, top: ROAD_Y + 46, textAlign: 'center', fontFamily: F.ui, fontWeight: cur ? 700 : 600, fontSize: cur ? 30 : 26, color: cur ? C.marigoldLight : done ? C.brassLight : 'rgba(247,236,216,0.5)' }}>
               {ch.short}
@@ -82,7 +82,9 @@ export const ChapterCard: React.FC<{ idx: number }> = ({ idx }) => {
   const t = useT();
   const { fps } = useVideoConfig();
   const ch = CHAPTERS[idx];
-  const numAt = ch.kicker ? ch.at - 0.72 : 0.08;
+  const numAt = -0.05;
+  const ICONS: Record<number, ('tiger' | 'goat')[]> = { 2: ['tiger', 'goat'], 3: ['goat'], 4: ['tiger'], 5: ['goat'], 6: ['tiger', 'goat'] };
+  const icons = ICONS[ch.part];
   const num = springAt(t, numAt, fps, { damping: 10, stiffness: 170, mass: 0.7 });
   const words = ch.roman.split(' ');
   const underW = Math.min(1180, 64 * ch.roman.length);
@@ -94,13 +96,18 @@ export const ChapterCard: React.FC<{ idx: number }> = ({ idx }) => {
       <Camera drift={6} shots={[{ t: -0.7, x: 960, y: 540, z: 1 }, { t: 0.2, x: 975, y: 545, z: 1.035 }]}>
         <GhostBoard />
 
-        {/* "Bhag N" plaque */}
-        <div style={{ position: 'absolute', left: 190, top: 250, width: 250, textAlign: 'center' }}>
-          <div style={{ fontFamily: F.hand, fontWeight: 700, fontSize: 58, color: C.brassLight, transform: 'rotate(-4deg)', opacity: window01(t, numAt - 0.1, Infinity, 0.3), marginBottom: 6 }}>Bhag</div>
+        {/* picture tile: who this chapter is about */}
+        <div style={{ position: 'absolute', left: 190, top: 330, width: 250 }}>
           <div style={{ width: 230, height: 230, margin: '0 auto', borderRadius: 34, background: `radial-gradient(circle at 35% 30%, #e3263f, ${C.sindoor} 55%, ${C.sindoorDeep})`, border: `6px solid ${C.brassLight}`, boxShadow: '0 22px 40px rgba(0,0,0,0.5), inset 0 -8px 14px rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: num > 0.01 ? 1 : 0, transform: `scale(${num}) rotate(${-5 + (1 - num) * -25}deg)` }}>
-            <div style={{ fontFamily: F.display, fontWeight: 800, fontSize: 170, lineHeight: 1, color: '#fff', marginTop: -8, textShadow: '0 5px 0 rgba(0,0,0,0.25)' }}>{ch.part}</div>
+            {icons.length === 1 ? (
+              <Token kind={icons[0]} size={160} />
+            ) : (
+              <div style={{ position: 'relative', width: 190, height: 170 }}>
+                <div style={{ position: 'absolute', left: 0, top: 0 }}><Token kind={icons[0]} size={120} /></div>
+                <div style={{ position: 'absolute', right: 0, bottom: 0 }}><Token kind={icons[1]} size={120} /></div>
+              </div>
+            )}
           </div>
-          <div style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 26, color: 'rgba(247,236,216,0.55)', marginTop: 18, letterSpacing: 3, opacity: window01(t, numAt + 0.2) }}>{ch.part} / 7</div>
         </div>
 
         {/* title */}

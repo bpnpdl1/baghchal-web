@@ -122,13 +122,13 @@ export const Captions: React.FC<{ lines: [number, number, string][] }> = ({ line
   );
 };
 
-/** Small "Bhag 3 / 7" marker, top-left. */
+/** Small chapter marker, top-left (no numbers). */
 export const PartTag: React.FC<{ n: number; name: string; dark?: boolean }> = ({ n, name, dark }) => {
   const t = useT();
   const o = ramp(t, -0.5, 0.1);
   return (
     <div style={{ position: 'absolute', left: 56, top: 40, opacity: o, display: 'flex', alignItems: 'center', gap: 14, fontFamily: F.ui, fontWeight: 700, fontSize: 28, color: dark ? C.cream : C.woodLight }}>
-      <div style={{ width: 46, height: 46, borderRadius: 12, background: C.sindoor, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontSize: 28, transform: 'rotate(-4deg)' }}>{n}</div>
+      <div style={{ width: 46, height: 46, borderRadius: 12, background: C.sindoor, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(-4deg)' }}><div style={{ width: 14, height: 14, borderRadius: '50%', background: C.marigoldLight }} /></div>
       <div style={{ letterSpacing: 1 }}>{name}</div>
     </div>
   );

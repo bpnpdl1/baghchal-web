@@ -8,13 +8,13 @@ export const partFrames = (i: number) => Math.round((LEAD + VO[i] + TAIL) * FPS)
 export const sec = (s: number) => Math.round(s * FPS);
 
 // Spoken chapter cards before parts 2–6 (public/vo-titles/partN.wav).
-// vo = clip length, at = when the title words start (after "Bhag N").
+// vo = clip length, at = when the title words start (after the kicker word).
 export const CHAPTERS = [
-  { part: 2, vo: 2.56, at: 0.97, kicker: '', roman: 'Khel ko setup ra niyam', deva: 'खेलको सेटअप र नियम', short: 'Setup ra niyam' },
-  { part: 3, vo: 2.7, at: 1.18, kicker: 'Aba...', roman: 'Bakhra rakhne tarika', deva: 'बाख्रा राख्ने तरिका', short: 'Bakhra rakhne' },
-  { part: 4, vo: 2.85, at: 0.91, kicker: '', roman: 'Bagh ko chaal ra khane tarika', deva: 'बाघको चाल र खाने तरिका', short: 'Bagh ko chaal' },
-  { part: 5, vo: 2.84, at: 1.26, kicker: 'Aba...', roman: 'Bakhra sarne tarika', deva: 'बाख्रा सार्ने तरिका', short: 'Bakhra sarne' },
-  { part: 6, vo: 2.98, at: 1.62, kicker: 'Ra antim ma...', roman: 'Khel kasari jitne?', deva: 'खेल कसरी जित्ने?', short: 'Kasari jitne?' },
+  { part: 2, vo: 1.38, at: 0.0, kicker: '', roman: 'Khel ko setup ra niyam', deva: 'खेलको सेटअप र नियम', short: 'Setup ra niyam' },
+  { part: 3, vo: 1.55, at: 0.32, kicker: 'Aba...', roman: 'Bakhra rakhne tarika', deva: 'बाख्रा राख्ने तरिका', short: 'Bakhra rakhne' },
+  { part: 4, vo: 1.73, at: 0.0, kicker: '', roman: 'Bagh ko chaal ra khane tarika', deva: 'बाघको चाल र खाने तरिका', short: 'Bagh ko chaal' },
+  { part: 5, vo: 1.6, at: 0.32, kicker: 'Aba...', roman: 'Bakhra sarne tarika', deva: 'बाख्रा सार्ने तरिका', short: 'Bakhra sarne' },
+  { part: 6, vo: 1.92, at: 0.82, kicker: 'Ra antim ma...', roman: 'Khel kasari jitne?', deva: 'खेल कसरी जित्ने?', short: 'Kasari jitne?' },
 ];
-export const CARD_TAIL = 1.15;
+export const CARD_TAIL = 1.3;
 export const cardFrames = (i: number) => Math.round((LEAD + CHAPTERS[i].vo + CARD_TAIL) * FPS);
