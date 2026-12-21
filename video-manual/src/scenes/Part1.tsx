@@ -6,7 +6,7 @@ import { Captions, Note } from '../components/Text';
 import { Coach, Voice } from '../components/Stage';
 import { Sfx } from '../components/Pieces';
 
-const LINES: [number, number, string][] = [
+export const LINES: [number, number, string][] = [
   [0.05, 1.9, 'Namaste sathi haru!'],
   [2.0, 6.05, 'Aaja ma tapaai lai hamro purano khel *BaghChal*...'],
   [6.3, 12.1, 'ekdam sajilo tarikale kasari khelne bhanera sikaunechhu.'],

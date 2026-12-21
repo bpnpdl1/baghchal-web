@@ -9,7 +9,7 @@ import { Paper } from '../components/Paper';
 import { Camera, Coach, Voice } from '../components/Stage';
 import { nodeXY } from '../board-geom';
 
-const LINES: [number, number, string][] = [
+export const LINES: [number, number, string][] = [
   [1.15, 4.95, 'Aba hernus, *Bagh* kasari chaldachha bhanera.'],
   [5.58, 11.6, 'Bagh board ko line ma *ek kadam*... jun sukai khali thaun ma sarna sakchha.'],
   [11.83, 14.4, '*Sidha* pani, ra *chhadke* pani.'],

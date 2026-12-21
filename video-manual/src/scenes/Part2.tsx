@@ -9,7 +9,7 @@ import { Captions, Card, CaptureMeter, Note, PartTag, Stamp, Title } from '../co
 import { Paper } from '../components/Paper';
 import { Camera, Voice } from '../components/Stage';
 
-const LINES: [number, number, string][] = [
+export const LINES: [number, number, string][] = [
   [0.05, 2.5, 'Suru ma board hernus.'],
   [2.68, 8.4, 'Yo khel ma *4 wota Bagh* ra *20 wota Bakhra* hunchhan.'],
   [9.0, 13.9, 'Khel suru huda, 4 wota Bagh board ko *charai kuna* ma baschhan.'],

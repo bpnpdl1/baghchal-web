@@ -9,7 +9,7 @@ import { Captions, CaptureMeter, PartTag, Stamp, Title } from '../components/Tex
 import { Paper } from '../components/Paper';
 import { Camera, Coach, Voice } from '../components/Stage';
 
-const LINES: [number, number, string][] = [
+export const LINES: [number, number, string][] = [
   [0.05, 2.95, '*Ekdam sajilo* chha!'],
   [3.2, 6.6, 'Khel ma jitna ko lagi *dui wota* bato chhan.'],
   [6.74, 9.7, 'Yadi tapaai *Bagh* bannubhako chha bhane...'],

@@ -10,7 +10,7 @@ import { Paper } from '../components/Paper';
 import { Camera, Voice } from '../components/Stage';
 import { nodeXY, traySlot } from '../board-geom';
 
-const LINES: [number, number, string][] = [
+export const LINES: [number, number, string][] = [
   [0.05, 3.9, 'Khel sadhai *Bakhra* bata suru hunchha.'],
   [4.48, 9.0, '*Pahilo charan* ma... tapaai le board ko jun sukai khali thaun ma'],
   [9.1, 13.4, 'click garera, *ek-ek wota* Bakhra rakhnu parchha.'],

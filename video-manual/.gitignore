@@ -3,3 +3,4 @@ out/
 timing/chunks/
 timing/tts/
 timing/*.log
+public/render/

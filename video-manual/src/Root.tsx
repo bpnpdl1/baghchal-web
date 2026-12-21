@@ -8,6 +8,8 @@ import { FPS, W, H } from './theme';
 import { partFrames, cardFrames, CHAPTERS, XFADE } from './timing';
 import { ChapterCard } from './scenes/ChapterCard';
 import { Thumbnail } from './Thumbnail';
+import { TikTok, TikTokCover } from './TikTok';
+import { FULL_FRAMES } from './timeline';
 import { Part1 } from './scenes/Part1';
 import { Part2 } from './scenes/Part2';
 import { Part3 } from './scenes/Part3';
@@ -47,9 +49,13 @@ const Manual: React.FC = () => (
   </TransitionSeries>
 );
 
+if (FULL_FRAMES !== TOTAL) console.warn('timeline.ts out of step with Root', FULL_FRAMES, TOTAL);
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Thumbnail" component={Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+    <Composition id="TikTok" component={TikTok} durationInFrames={FULL_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="TikTokCover" component={TikTokCover} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition id="BaghChalManual" component={Manual} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
     {PARTS.map((P, i) => (
       <Composition key={i} id={`Part${i + 1}`} component={P} durationInFrames={partFrames(i)} fps={FPS} width={W} height={H} />

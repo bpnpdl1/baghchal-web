@@ -7,7 +7,7 @@ import { Paper } from '../components/Paper';
 import { Coach, Voice } from '../components/Stage';
 import { Sfx, Token } from '../components/Pieces';
 
-const LINES: [number, number, string][] = [
+export const LINES: [number, number, string][] = [
   [0.05, 4.9, 'La, aba tapaai pani *BaghChal* khelna ko lagi tayar hunuhunchha!'],
   [5.4, 9.95, 'Khelna ekdam sajilo, ra *dimag lagaune* khel chha.'],
   [10.15, 14.4, 'Ahile nai *Play Store* ma gayera BaghChal download garnus...'],
