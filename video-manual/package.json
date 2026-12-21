@@ -1,0 +1,29 @@
+{
+  "name": "baghchal-video-manual",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render BaghChalManual out/baghchal-how-to-play.mp4",
+    "still": "remotion still BaghChalManual out/preview.png"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/mukta": "^5.3.1",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/install-whisper-cpp": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/noise": "^4.0.550",
+    "@remotion/paths": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}

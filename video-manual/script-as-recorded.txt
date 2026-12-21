@@ -1,0 +1,65 @@
+BAGHCHAL - HOW TO PLAY (script AS RECORDED, Roman Nepali)
+Checked against the voiceover with Whisper (large-v3-turbo). Times = seconds into each clip.
+Differences from the written script are marked  [≠ script].
+
+PART 1 – INTRO (12.2 s)
+ 0.0  Namaste sathi haru!
+ 2.0  Aaja ma tapaai lai hamro purano khel BaghChal...
+ 6.3  ekdam sajilo tarikale kasari khelne bhanera sikaunechhu.
+
+PART 2 – SETUP RA NIYAM (44.3 s)
+ 0.0  Suru ma board hernus.
+ 2.7  Yo khel ma 4 wota Bagh ra 20 wota Bakhra hunchhan.
+ 9.0  Khel suru huda, 4 wota Bagh board ko charai kuna ma baschhan.
+14.0  Ani Bakhra haru chai... board baira palai palo aauna ko lagi kurchhan.
+20.1  Bagh ko kaam bhaneko Bakhra khane ho.
+24.2  Yadi Bagh le 5 wota Bakhra khayo bhane... Bagh jitchha.
+30.0  Ani Bakhra ko kaam bhaneko... charai wota Bagh lai yesari thunne,
+      ki Bagh haru katai pani hallina nasakun.
+40.0  Yasto bhayo bhane... Bakhra jitchha.
+
+PART 3 – BAKHRA RAKHNE (33.9 s)
+ 0.0  Khel sadhai Bakhra bata suru hunchha.
+ 4.5  Pahilo charan ma... tapaai le board ko jun sukai khali thaun ma
+      click garera, ek-ek wota Bakhra rakhnu parchha.
+13.7  Rakhda kheri ekdam sochera rakhnu parchha,
+16.9  kina bhane, Bakhra ekkai thaun ma base bhane Bagh le sajilai khana sakchha.
+21.9  Yaad rakhnus... sabai 20 wota Bakhra board ma narakhunjel samma,
+28.2  tapaai le Bakhra lai yeta uta sarnu mildaina.
+
+PART 4 – BAGH KO CHAAL RA KHANE TARIKA (47.9 s)
+ 1.2  Aba hernus, Bagh kasari chaldachha bhanera.            [≠ script: + "bhanera"]
+ 5.6  Bagh board ko line ma ek kadam... jun sukai khali thaun ma sarna sakchha.
+11.8  Sidha pani, ra chhadke pani.
+14.6  Aba Bagh le Bakhra kasari khanchha?
+18.5  Yadi Bagh ko thikkai agadi euta matra Bakhra chha...
+24.0  ra tesko pachhadi khali thaun chha bhane...
+27.4  Bagh tyo Bakhra mathi ufrera arko thaun ma jaanchha, ra tyo Bakhra khanchha.
+34.9  Tara euta kura yaad rakhnus:
+37.0  Bagh le ek patak ma euta matra Bakhra khana sakchha.
+42.2  Dui wota Bakhra sangai chhan bhane, mathi ufrina mildaina.
+
+PART 5 – BAKHRA SARNE (39.1 s)
+ 0.0  Jaba tapaai le sabai 20 wota Bakhra board ma rakhisaknuhunchha...
+ 5.6  taba khel ko dosro charan suru hunchha.
+ 9.6  Aba Bakhra haru pani... ek thaun bata arko thaun ma, line ma ek-ek kadam sarna sakchhan.
+17.9  Yo bela ekdam sochera khelnu parchha.
+22.4  Bakhra haru le ek-arkalai sath dinu parchha...
+26.7  ra Bagh ko aghi pachhi khali thaun nachhodikana, Bagh ko bato roknu parchha.
+
+PART 6 – KHEL KASARI JITNE? (29.1 s)
+ 0.0  Ekdam sajilo chha!
+ 3.2  Khel ma jitna ko lagi dui wota bato chhan.
+ 6.7  Yadi tapaai Bagh bannubhako chha bhane... 5 wota Bakhra khanu bhayo bhane tapaai jitnuhunchha.
+13.8  Ani yadi tapaai Bakhra bannubhako chha bhane... sabai 4 wota Bagh lai yesto thunnus,
+22.3  ki Bagh le ek kadam pani sarna nasakos.                  [≠ script: no "kunai pani"]
+26.5  Taba tapaai jitnuhunchha!
+
+PART 7 – OUTRO (27.6 s)  (file: part7 outro.mp4)
+ 0.0  La, aba tapaai pani BaghChal khelna ko lagi tayar hunuhunchha!
+ 5.4  Khelna ekdam sajilo, ra dimag lagaune khel chha.
+10.2  Ahile nai Play Store ma gayera BaghChal download garnus...
+14.7  athawa hamro website baghchal.tech ma gayera online khelnus!   [≠ script: no "sidhai"]
+20.7  Aafna sathi haru sanga khelnus...
+22.9  ra kasto lagyo, review dinus!                          [≠ script: "comment ma bhannus"]
+26.2  Dhanyabad!                                              [≠ script: added]
