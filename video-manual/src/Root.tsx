@@ -7,6 +7,7 @@ import { cardIn, diveIn } from './components/transitions';
 import { FPS, W, H } from './theme';
 import { partFrames, cardFrames, CHAPTERS, XFADE } from './timing';
 import { ChapterCard } from './scenes/ChapterCard';
+import { Thumbnail } from './Thumbnail';
 import { Part1 } from './scenes/Part1';
 import { Part2 } from './scenes/Part2';
 import { Part3 } from './scenes/Part3';
@@ -48,6 +49,7 @@ const Manual: React.FC = () => (
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Thumbnail" component={Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="BaghChalManual" component={Manual} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
     {PARTS.map((P, i) => (
       <Composition key={i} id={`Part${i + 1}`} component={P} durationInFrames={partFrames(i)} fps={FPS} width={W} height={H} />
