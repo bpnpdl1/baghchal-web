@@ -627,6 +627,28 @@ soundButton.addEventListener('click', () => {
   }
 });
 
+// Video guide: the player loads only when opened, and is removed on close so it stops playing.
+const videoModal = document.getElementById('guide-video-modal');
+const videoFrame = document.getElementById('guide-video-frame');
+const videoHolder = videoFrame.parentElement;
+
+document.getElementById('guide-video-open').addEventListener('click', event => {
+  // Without dialog support, or on a modified click, the link opens YouTube instead.
+  if (!videoModal.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  if (speechSupported) window.speechSynthesis.cancel();
+  setTalking(false);
+  videoFrame.src = videoFrame.dataset.src;
+  if (!videoFrame.isConnected) videoHolder.append(videoFrame);
+  videoModal.showModal();
+});
+
+document.getElementById('guide-video-close').addEventListener('click', () => videoModal.close());
+videoModal.addEventListener('click', event => {
+  if (event.target === videoModal) videoModal.close();
+});
+videoModal.addEventListener('close', () => videoFrame.remove());
+
 desktopQuery.addEventListener?.('change', () => renderStep());
 updateGuideSoundButton();
 mountBoard(boardSvg, handleBoardNode);
