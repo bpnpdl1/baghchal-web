@@ -863,10 +863,45 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
 
 .small-pill:hover { border-color: var(--marigold); color: #fff; }
 
-/* Video guide: button above the board, player in a dialog */
-.site-page .guide-video-button { display: inline-flex; align-items: center; gap: 6px; padding-left: 10px; color: var(--cream); text-decoration: none; }
-.site-page .guide-video-button:hover { color: #fff; }
-.guide-video-button svg { color: var(--marigold-light); }
+/* Video guide: card in the lesson panel (desktop) or button above the board
+   (tablet and phone); both open the player in a dialog. */
+.site-page .guide-video-button {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding-left: 10px;
+    border-color: var(--brass-light);
+    background: linear-gradient(180deg, #e0243f, var(--sindoor) 45%, var(--sindoor-deep));
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-page .guide-video-card {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 10px 18px 0;
+    padding: 8px;
+    border: 1px solid rgb(212 166 74 / 50%);
+    border-radius: 14px;
+    background: rgb(255 240 210 / 8%);
+    color: var(--cream);
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.site-page .guide-video-card:hover { border-color: var(--marigold); background: rgb(255 240 210 / 14%); }
+.guide-video-thumb { position: relative; flex: 0 0 128px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 9px; background: #000; }
+.guide-video-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.guide-video-thumb svg { position: absolute; inset: 0; width: 34px; height: 34px; margin: auto; padding: 6px; border-radius: 50%; background: var(--sindoor); color: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 50%); }
+.guide-video-text strong { display: block; color: #fff; font-size: 16px; line-height: 1.25; }
+.guide-video-text span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+@media (max-width: 1023px) {
+    .site-page .guide-video-button { display: inline-flex; }
+    .site-page .guide-video-card { display: none; }
+}
 
 /* Width is also capped by height so the player fits landscape phones. */
 .video-dialog { width: min(92vw, 56rem, calc((86dvh - 8rem) * 16 / 9)); min-width: min(92vw, 18rem); }

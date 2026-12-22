@@ -632,7 +632,7 @@ const videoModal = document.getElementById('guide-video-modal');
 const videoFrame = document.getElementById('guide-video-frame');
 const videoHolder = videoFrame.parentElement;
 
-document.getElementById('guide-video-open').addEventListener('click', event => {
+document.querySelectorAll('[data-video-open]').forEach(link => link.addEventListener('click', event => {
   // Without dialog support, or on a modified click, the link opens YouTube instead.
   if (!videoModal.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
@@ -641,7 +641,7 @@ document.getElementById('guide-video-open').addEventListener('click', event => {
   videoFrame.src = videoFrame.dataset.src;
   if (!videoFrame.isConnected) videoHolder.append(videoFrame);
   videoModal.showModal();
-});
+}));
 
 document.getElementById('guide-video-close').addEventListener('click', () => videoModal.close());
 videoModal.addEventListener('click', event => {
