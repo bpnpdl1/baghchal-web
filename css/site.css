@@ -504,6 +504,10 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
 .side-note.is-tiger { box-shadow: inset 4px 0 0 var(--sindoor), inset 0 0 0 1px rgb(138 90 28 / 25%); }
 .side-note.is-goat { box-shadow: inset 4px 0 0 var(--nepal-blue), inset 0 0 0 1px rgb(138 90 28 / 25%); }
 
+/* Responsive 16:9 YouTube player (home, about page and guide dialog). */
+.video-frame { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--brass); border-radius: 14px; background: #000; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 /* Download page --------------------------------------------------------- */
 .dl-main { max-width: 74rem; }
 .dl-center { text-align: center; }
@@ -859,6 +863,28 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
 
 .small-pill:hover { border-color: var(--marigold); color: #fff; }
 
+/* Video guide: button above the board, player in a dialog */
+.site-page .guide-video-button { display: inline-flex; align-items: center; gap: 6px; padding-left: 10px; color: var(--cream); text-decoration: none; }
+.site-page .guide-video-button:hover { color: #fff; }
+.guide-video-button svg { color: var(--marigold-light); }
+
+/* Width is also capped by height so the player fits landscape phones. */
+.video-dialog { width: min(92vw, 56rem, calc((86dvh - 8rem) * 16 / 9)); min-width: min(92vw, 18rem); }
+.video-note { margin: 2px 0 12px; color: #6b4a30; font-size: 14px; }
+
+.video-close {
+    flex: 0 0 auto;
+    min-width: 40px;
+    min-height: 40px;
+    border: 1px solid rgb(43 23 9 / 30%);
+    border-radius: 10px;
+    background: rgb(43 23 9 / 6%);
+    color: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 /* Lesson panel */
 .guide-panel {
     display: flex;
@@ -1090,7 +1116,7 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
     .guide-nav .btn { white-space: nowrap; font-size: 14px; padding-left: 10px; padding-right: 10px; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 560px) {
     .guide-stage-head .guide-badge { display: none; }
 }
 

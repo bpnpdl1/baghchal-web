@@ -81,6 +81,7 @@
                     <span id="guide-phase-tag" class="guide-pill is-blue">Overview</span>
                 </div>
                 <span id="guide-task-badge" class="guide-badge is-observe">Observe &amp; Learn</span>
+                <a id="guide-video-open" class="small-pill guide-video-button" href="https://www.youtube.com/watch?v=pyD6cwno3GE" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch video</a>
             </div>
             <div class="board-area guide-board-area">
                 <div id="baghchal-board-shell">
@@ -139,7 +140,19 @@
     <div id="guide-pointer" class="guide-pointer" hidden aria-hidden="true">
         <svg class="guide-pointer-arrow" viewBox="0 0 64 64" fill="none"><path d="M32 60 L6 30 H20 V6 H44 V30 H58 Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="4" stroke-linejoin="round"/></svg>
     </div>
-    <script type="module" src="./js/guide.js?v=3"></script>
+    <dialog id="guide-video-modal" class="game-dialog lokta video-dialog" aria-labelledby="guide-video-title">
+        <div class="dialog-body">
+            <div class="dialog-head">
+                <h2 id="guide-video-title">How to play BaghChal</h2>
+                <button id="guide-video-close" class="video-close" type="button" aria-label="Close video">&times;</button>
+            </div>
+            <p class="video-note">Video guide in Nepali</p>
+            <div class="video-frame">
+                <iframe id="guide-video-frame" data-src="https://www.youtube.com/embed/pyD6cwno3GE?autoplay=1" title="How to play BaghChal: video guide in Nepali" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </dialog>
+    <script type="module" src="./js/guide.js?v=4"></script>
     <script defer src="./js/sidebar.js"></script>
 </body>
 </html>
