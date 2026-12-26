@@ -508,6 +508,13 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
 .video-frame { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--brass); border-radius: 14px; background: #000; }
 .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
+/* English / Nepali switch; takes its colour from the light or dark section around it. */
+.video-langs { display: inline-flex; gap: 4px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--brass); border-radius: 999px; }
+.feature-copy .video-langs { margin: 14px 0 0; }
+.site-page .video-lang { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; color: inherit; font-size: 14px; font-weight: 800; text-decoration: none; }
+.site-page .video-lang:hover { background: rgb(212 166 74 / 22%); }
+.site-page .video-lang[aria-current="true"] { background: var(--sindoor); color: #fff; }
+
 /* Download page --------------------------------------------------------- */
 .dl-main { max-width: 74rem; }
 .dl-center { text-align: center; }
@@ -904,8 +911,7 @@ section + section { margin-top: clamp(36px, 6vh, 56px); }
 }
 
 /* Width is also capped by height so the player fits landscape phones. */
-.video-dialog { width: min(92vw, 56rem, calc((86dvh - 8rem) * 16 / 9)); min-width: min(92vw, 18rem); }
-.video-note { margin: 2px 0 12px; color: #6b4a30; font-size: 14px; }
+.video-dialog { width: min(92vw, 56rem, calc((86dvh - 11rem) * 16 / 9)); min-width: min(92vw, 18rem); }
 
 .video-close {
     flex: 0 0 auto;
