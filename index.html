@@ -128,14 +128,18 @@
             </div>
         </section>
 
-        <section class="feature-row is-reversed" aria-labelledby="video-title">
+        <section class="feature-row is-reversed" aria-labelledby="video-title" data-video-player>
             <div class="feature-media video-frame">
-                <iframe src="https://www.youtube.com/embed/pyD6cwno3GE" title="How to play BaghChal: video guide in Nepali" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/9Q19Zn_8pvs" title="How to play BaghChal: video guide in English" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <div class="feature-copy">
                 <p class="kicker">Video guide</p>
                 <h2 id="video-title">Watch how to play</h2>
-                <p>New to BaghChal? See the rules in action in this four-minute video, explained in Nepali.</p>
+                <p>New to BaghChal? See the rules in action in this short video, in English or Nepali.</p>
+                <div class="video-langs" role="group" aria-label="Video language">
+                    <a class="video-lang" aria-current="true" data-video-id="9Q19Zn_8pvs" data-video-title="How to play BaghChal: video guide in English" href="https://www.youtube.com/watch?v=9Q19Zn_8pvs" target="_blank" rel="noopener noreferrer">English</a>
+                    <a class="video-lang" lang="ne" data-video-id="pyD6cwno3GE" data-video-title="How to play BaghChal: video guide in Nepali" href="https://www.youtube.com/watch?v=pyD6cwno3GE" target="_blank" rel="noopener noreferrer">नेपाली</a>
+                </div>
                 <div class="feature-actions">
                     <a class="btn btn-primary" href="./play">Play now</a>
                     <a class="btn" href="./about">Read the rules</a>
@@ -223,6 +227,7 @@
         <p class="footer-note">baghchal.tech &middot; Made in Nepal by Bipin Paudel</p>
     </footer>
     <script type="module" src="./js/home.js"></script>
+    <script defer src="./js/video-langs.js"></script>
     <script defer src="./js/sidebar.js"></script>
 </body>
 </html>
